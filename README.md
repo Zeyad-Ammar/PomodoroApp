@@ -14,15 +14,36 @@ Built to solve real-life productivity problems and provide a more flexible focus
 <!-- Replace these paths with your actual screenshot locations -->
 
 <h3>Main Screen</h3>
-<img width="1920" height="1080" alt="Screenshot 2026-11-20 140852" src="https://github.com/user-attachments/assets/d4767649-6422-41cd-9a54-18ff292326b4" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/789d2128-e394-4f2a-920b-7bbe2ac83ac2" />
+
 
 
 <h3>Settings</h3>
-<img width="1920" height="1080" alt="Screenshot 2026-11-20 141019" src="https://github.com/user-attachments/assets/c18373a2-fbda-4323-af2b-d8ac5a12a290" />
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/d5c3bd4d-f6f8-4079-902e-30ce6e0aa1ed" />
+
 
 
 <h3>Extra Time Notification</h3>
 <img width="587" height="309" alt="image" src="https://github.com/user-attachments/assets/6ea24bc3-3365-4008-86d6-e2a1f5e538a6" />
+
+
+<h3>Encouragement Messages</h3>
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/382b5107-da7d-42cd-af9b-714549f31885" />
+
+
+<h3>Add Encouragement Message</h3>
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/5e4c2b0d-9c86-45cc-a81b-93c4430e1b2c" />
+
+<h3>Context Menu of Encouragement Messages</h3>
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/cb0b788b-b392-41ef-8f67-4c33f856c691" />
+
+<h3>Edit Encouragement Message</h3>
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/e18077aa-4149-4873-90dc-7432ce891470" />
+
+<h3>Speakers Settings</h3>
+<img width="1920" height="1020" alt="image" src="https://github.com/user-attachments/assets/b8a05ba4-aeaa-40ab-8e91-b0611231b037" />
+
+
 
 
 <h2>✨ Features</h2>
@@ -50,7 +71,7 @@ Extra focus time shouldn't come at the expense of your break!
 - Keep your focus and break time balanced without doing the calculations yourself.
 
 <h3>🔊 Desktop Audio Notifications</h3>
-- Play timer alerts through your computer's speakers, even when headphones are connected.
+- Play timer alerts through your computer's speakers, even when headphones are connected if you prefered.
 - Get notified when focus sessions and breaks end.
 
 <h3>📈 Elapsed Time Tracking</h3>
@@ -76,6 +97,23 @@ Configure the application according to your preferences:
 
 All settings are saved in the Windows Registry, so your preferences are preserved between application launches.
 
+<h3>🔊 Speakers Settings</h3>
+
+Configure the speaker according to your preferences:
+- the default speaker is selected, otherwise you select another speaker.
+
+
+<h3>👏 Encouragement Messages</h3>
+
+Add the encouragement messages according to your preferences:
+- Each session the app will select a random message to motivate you.
+- you can edit the message after add.
+- you can delete the message if you not need it any more.
+
+
+
+All settings are saved in the Windows Registry, so your preferences are preserved between application launches.
+
 <h2>🛠️ Built With</h2>
 
 - **C#** – Main programming language.
@@ -90,7 +128,7 @@ The application is lightweight, with a current build size of less than 5 MB.
 
 <h3>Download</h3>
 
-Download the latest version from <a href="https://www.mediafire.com/file/1w36qw4p2vwdzpa/PomodoroApp.rar/file">Here</a>
+Download the latest version from <a href="https://www.mediafire.com/file/4aex0kaauwi2bmm/PomodoroAppV2.0.rar/file">Here</a>
 
 Extract the application files and run the executable.
 
@@ -104,7 +142,9 @@ Extract the application files and run the executable.
 
 2. Open the solution file (`.sln`) using Visual Studio.
 3. Build the solution.
-4. Run the application.
+4. restore the Database-Backup to SSMS
+5. modify the connection string in the app config file.
+6. Run the application.
 
 Make sure Visual Studio has the .NET desktop development workload installed.
 
@@ -114,7 +154,9 @@ I have been using the Pomodoro technique for years, and over time, I noticed a f
 
 Sometimes, I needed a few extra minutes to finish a task. However, taking that extra time without adjusting my break duration made it harder to maintain a consistent schedule.
 
-I also wanted desktop audio notifications that wouldn't be affected by my headphones.
+I also wanted desktop audio notifications that wouldn't be affected by my headphones if I prefer the main speaker.
+
+I also see that add the motivational sentences and quotes i like to it and select a random one to appear before each session will be better and more motivate than write them on sticky notes on my office wall.
 
 Instead of continuing to search for an application that addressed these needs, I decided to build one myself.
 
