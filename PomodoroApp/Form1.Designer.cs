@@ -36,11 +36,11 @@
             this.btnPause = new System.Windows.Forms.Button();
             this.lbSessionsCounter = new System.Windows.Forms.Label();
             this.MainMenu = new System.Windows.Forms.MenuStrip();
-            this.lbTargetTime = new System.Windows.Forms.Label();
-            this.lbMessage = new System.Windows.Forms.Label();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.messagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.speakersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lbTargetTime = new System.Windows.Forms.Label();
+            this.lbMessage = new System.Windows.Forms.Label();
             this.MainMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -121,6 +121,39 @@
             this.MainMenu.TabIndex = 5;
             this.MainMenu.Text = "Menu";
             // 
+            // settingsToolStripMenuItem
+            // 
+            this.settingsToolStripMenuItem.BackColor = System.Drawing.Color.Transparent;
+            this.settingsToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.cogwheel;
+            this.settingsToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.settingsToolStripMenuItem.Margin = new System.Windows.Forms.Padding(5);
+            this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(194, 44);
+            this.settingsToolStripMenuItem.Text = "Settings";
+            this.settingsToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
+            // 
+            // messagesToolStripMenuItem
+            // 
+            this.messagesToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.encouragement;
+            this.messagesToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.messagesToolStripMenuItem.Margin = new System.Windows.Forms.Padding(5);
+            this.messagesToolStripMenuItem.Name = "messagesToolStripMenuItem";
+            this.messagesToolStripMenuItem.Size = new System.Drawing.Size(194, 44);
+            this.messagesToolStripMenuItem.Text = "Messages";
+            this.messagesToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.messagesToolStripMenuItem.Click += new System.EventHandler(this.messagesToolStripMenuItem_Click);
+            // 
+            // speakersToolStripMenuItem
+            // 
+            this.speakersToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.loud_speaker;
+            this.speakersToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.speakersToolStripMenuItem.Name = "speakersToolStripMenuItem";
+            this.speakersToolStripMenuItem.Size = new System.Drawing.Size(204, 44);
+            this.speakersToolStripMenuItem.Text = "Speakers";
+            this.speakersToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.speakersToolStripMenuItem.Click += new System.EventHandler(this.speakersToolStripMenuItem_Click);
+            // 
             // lbTargetTime
             // 
             this.lbTargetTime.Anchor = System.Windows.Forms.AnchorStyles.Top;
@@ -148,36 +181,6 @@
             this.lbMessage.TabIndex = 7;
             this.lbMessage.Text = "Message";
             this.lbMessage.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // settingsToolStripMenuItem
-            // 
-            this.settingsToolStripMenuItem.BackColor = System.Drawing.Color.Transparent;
-            this.settingsToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.cogwheel;
-            this.settingsToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.settingsToolStripMenuItem.Margin = new System.Windows.Forms.Padding(5);
-            this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(194, 44);
-            this.settingsToolStripMenuItem.Text = "Settings";
-            this.settingsToolStripMenuItem.Click += new System.EventHandler(this.settingsToolStripMenuItem_Click);
-            // 
-            // messagesToolStripMenuItem
-            // 
-            this.messagesToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.encouragement;
-            this.messagesToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.messagesToolStripMenuItem.Margin = new System.Windows.Forms.Padding(5);
-            this.messagesToolStripMenuItem.Name = "messagesToolStripMenuItem";
-            this.messagesToolStripMenuItem.Size = new System.Drawing.Size(194, 44);
-            this.messagesToolStripMenuItem.Text = "Messages";
-            this.messagesToolStripMenuItem.Click += new System.EventHandler(this.messagesToolStripMenuItem_Click);
-            // 
-            // speakersToolStripMenuItem
-            // 
-            this.speakersToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.loud_speaker;
-            this.speakersToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.speakersToolStripMenuItem.Name = "speakersToolStripMenuItem";
-            this.speakersToolStripMenuItem.Size = new System.Drawing.Size(204, 44);
-            this.speakersToolStripMenuItem.Text = "Speakers";
-            this.speakersToolStripMenuItem.Click += new System.EventHandler(this.speakersToolStripMenuItem_Click);
             // 
             // mainScreen
             // 

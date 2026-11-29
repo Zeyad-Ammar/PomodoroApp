@@ -170,7 +170,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>fs9brgdyNpUix8sTCcyn0BrGBzrVgBabw7f+WuRuOVc=</dsig:DigestValue>
+        <dsig:DigestValue>ZCPReKG6PfHDAs3/7HVsOHpVJ+tcgRWNd9pkkfu7Mx4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -207,13 +207,13 @@
       <dsig:DigestValue>xo9026M7A84v3uvAatW8HGyVL19fbSXTNClhQTcwMpw=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="PomodoroApp.exe.config" size="674">
+  <file name="PomodoroApp.exe.config" size="377">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-      <dsig:DigestValue>YBwXOJkNlHEUVevYMC4ZzbQ+1aphbviGTyPckiCTUIQ=</dsig:DigestValue>
+      <dsig:DigestValue>c3OvT2xDckGQB4DvzxxTSL8PEsNTEnR6BbfAqitW3xY=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Sounds\alarm1.wav" size="1341006">

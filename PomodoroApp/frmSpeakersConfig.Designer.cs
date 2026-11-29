@@ -67,7 +67,7 @@
             this.lbSpeakerDevice.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbSpeakerDevice.Location = new System.Drawing.Point(21, 195);
             this.lbSpeakerDevice.Name = "lbSpeakerDevice";
-            this.lbSpeakerDevice.Size = new System.Drawing.Size(251, 38);
+            this.lbSpeakerDevice.Size = new System.Drawing.Size(244, 37);
             this.lbSpeakerDevice.TabIndex = 2;
             this.lbSpeakerDevice.Text = "Speaker Device:";
             // 
@@ -77,7 +77,7 @@
             this.btnClose.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Red;
             this.btnClose.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnClose.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClose.Location = new System.Drawing.Point(415, 355);
+            this.btnClose.Location = new System.Drawing.Point(419, 355);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(220, 69);
             this.btnClose.TabIndex = 3;
@@ -91,7 +91,7 @@
             this.btnSave.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Lime;
             this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSave.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSave.Location = new System.Drawing.Point(139, 355);
+            this.btnSave.Location = new System.Drawing.Point(143, 355);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(220, 69);
             this.btnSave.TabIndex = 4;
