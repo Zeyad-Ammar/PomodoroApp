@@ -32,10 +32,20 @@ namespace PomodoroApp
         private WasapiOut outputDevice;
         private frmExtraTime frmExtraTime;
         private MMDevice speakerDevice;
+
+        private StudyBlock _currentStudyBlock;
+
+        private StudySession _currentStudySession;
+
+        private Break _currentBreak;
         public mainScreen()
         {
             InitializeComponent();
              _soundsPath = Path.Combine( AppDomain.CurrentDomain.BaseDirectory,"Sounds");
+            _currentStudyBlock= BussinessLayer.StudyBlock.CreateNewStudyBlock();
+
+
+          
         }
 
         
@@ -64,6 +74,15 @@ namespace PomodoroApp
             btnStart.Enabled = false;
             MainMenu.Enabled = false;
             btnPause.Enabled = true;
+
+            if (_isFocusSession)
+            {
+                _currentStudySession=BussinessLayer.StudySession.CreateNewSession(_currentStudyBlock.ID);
+            }
+            else
+            {
+                _currentBreak=BussinessLayer.Break.CreateNewBreak(_currentStudySession.ID);
+            }
            
 
         }
@@ -152,9 +171,9 @@ namespace PomodoroApp
             ShowExtraTimeForm();
             btnPause.Enabled = false;
             btnStart.Enabled = true;
+            _currentStudySession.EndSession(AppSettings.TargetFocusTime(_addedTimeInMins));
             _sessionNumber++;
             MainMenu.Enabled = true;
-
 
             lbSessionsCounter.Text = (AppSettings.IsLongBreak(_sessionNumber-1)? "Long":"Short") +" Break";
             UpdateTargetTimeLabel();
@@ -166,11 +185,11 @@ namespace PomodoroApp
         private void EndBreak()
         {
 
-            _addedTimeInMins = 0;
             _isFocusSession = true;
             PlayAlarm();
             timer1.Stop();
-
+            _currentBreak.EndBreak(AppSettings.TargetBreakTime(_sessionNumber - 1, _addedTimeInMins));
+            _addedTimeInMins = 0;
             btnPause.Enabled = false;
             btnStart.Enabled = true;
             lbSessionsCounter.Text = " Session " + _sessionNumber.ToString();
@@ -231,10 +250,7 @@ namespace PomodoroApp
 
         }
 
-        private void lbTimer_Click(object sender, EventArgs e)
-        {
-
-        }
+      
 
         private void btnPause_Click(object sender, EventArgs e)
         {
@@ -278,6 +294,29 @@ namespace PomodoroApp
             frmSpeakersConfig frmSpeakersConfig = new frmSpeakersConfig(AppSettings._audioDeviceName);
             frmSpeakersConfig.onSelectedDevice += SetNewSpeakersSettings;
             frmSpeakersConfig.Show();
+        }
+
+       
+        private void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        {
+
+            _currentStudyBlock.EndStudyBlock();
+
+            int timeInMin = _timeInSec / 60;
+            if (_currentBreak != null && _currentBreak.EndTime == null)
+            {
+                _currentBreak.EndBreak(timeInMin);
+            }
+            else if (_currentStudySession != null && _currentStudySession.EndTime == null)
+            {
+                _currentStudySession.EndSession(timeInMin);
+            }
+        }
+
+        private void historyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            var frmHistory= new frmStatistics();
+            frmHistory.Show();
         }
     }
 }

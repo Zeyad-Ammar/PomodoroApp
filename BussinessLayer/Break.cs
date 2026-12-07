@@ -1,0 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BussinessLayer
+{
+    public class Break
+    {
+        public int ID { get;private set; }
+        public DateTime StartTime { get; private set; }
+
+        public DateTime? EndTime { get; private set; }
+
+        public int SessionID { get; set; }
+
+
+        public Break()
+        {
+            ID = -1;
+            StartTime = DateTime.Now;
+            EndTime = null;
+            SessionID = -1;
+        }
+
+
+        public static Break CreateNewBreak(int ItsSessionID)
+        {
+            var Break = new Break()
+            {
+                StartTime = DateTime.Now,
+                SessionID = ItsSessionID
+            };
+
+            Break.ID = DataLayer.Breaks.AddNewBreak(Break.SessionID, Break.StartTime);
+
+            return Break;
+        }
+
+
+        public void EndBreak(int BreakTime)
+        {
+            EndTime = DateTime.Now;
+            DataLayer.Breaks.UpdateBreakEndTime(ID, EndTime.Value,BreakTime);
+        }
+    }
+}

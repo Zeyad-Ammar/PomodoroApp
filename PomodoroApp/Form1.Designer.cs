@@ -36,11 +36,12 @@
             this.btnPause = new System.Windows.Forms.Button();
             this.lbSessionsCounter = new System.Windows.Forms.Label();
             this.MainMenu = new System.Windows.Forms.MenuStrip();
+            this.lbTargetTime = new System.Windows.Forms.Label();
+            this.lbMessage = new System.Windows.Forms.Label();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.messagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.speakersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.lbTargetTime = new System.Windows.Forms.Label();
-            this.lbMessage = new System.Windows.Forms.Label();
+            this.historyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.MainMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -61,7 +62,6 @@
             this.lbTimer.TabIndex = 0;
             this.lbTimer.Text = "00:00";
             this.lbTimer.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.lbTimer.Click += new System.EventHandler(this.lbTimer_Click);
             // 
             // btnStart
             // 
@@ -112,7 +112,8 @@
             this.MainMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.settingsToolStripMenuItem,
             this.messagesToolStripMenuItem,
-            this.speakersToolStripMenuItem});
+            this.speakersToolStripMenuItem,
+            this.historyToolStripMenuItem});
             this.MainMenu.Location = new System.Drawing.Point(0, 0);
             this.MainMenu.Margin = new System.Windows.Forms.Padding(5);
             this.MainMenu.Name = "MainMenu";
@@ -120,6 +121,34 @@
             this.MainMenu.Size = new System.Drawing.Size(225, 846);
             this.MainMenu.TabIndex = 5;
             this.MainMenu.Text = "Menu";
+            // 
+            // lbTargetTime
+            // 
+            this.lbTargetTime.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lbTargetTime.BackColor = System.Drawing.Color.Transparent;
+            this.lbTargetTime.Font = new System.Drawing.Font("Times New Roman", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
+            this.lbTargetTime.ForeColor = System.Drawing.Color.Green;
+            this.lbTargetTime.Location = new System.Drawing.Point(628, 563);
+            this.lbTargetTime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbTargetTime.Name = "lbTargetTime";
+            this.lbTargetTime.Size = new System.Drawing.Size(739, 45);
+            this.lbTargetTime.TabIndex = 6;
+            this.lbTargetTime.Text = "Target Time (60)";
+            this.lbTargetTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbMessage
+            // 
+            this.lbMessage.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lbMessage.BackColor = System.Drawing.SystemColors.Control;
+            this.lbMessage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbMessage.Font = new System.Drawing.Font("Traditional Arabic", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
+            this.lbMessage.ForeColor = System.Drawing.Color.Navy;
+            this.lbMessage.Location = new System.Drawing.Point(200, 95);
+            this.lbMessage.Name = "lbMessage";
+            this.lbMessage.Size = new System.Drawing.Size(1595, 196);
+            this.lbMessage.TabIndex = 7;
+            this.lbMessage.Text = "Message";
+            this.lbMessage.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // settingsToolStripMenuItem
             // 
@@ -154,33 +183,15 @@
             this.speakersToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.speakersToolStripMenuItem.Click += new System.EventHandler(this.speakersToolStripMenuItem_Click);
             // 
-            // lbTargetTime
+            // historyToolStripMenuItem
             // 
-            this.lbTargetTime.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.lbTargetTime.BackColor = System.Drawing.Color.Transparent;
-            this.lbTargetTime.Font = new System.Drawing.Font("Times New Roman", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.lbTargetTime.ForeColor = System.Drawing.Color.Green;
-            this.lbTargetTime.Location = new System.Drawing.Point(628, 563);
-            this.lbTargetTime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lbTargetTime.Name = "lbTargetTime";
-            this.lbTargetTime.Size = new System.Drawing.Size(739, 45);
-            this.lbTargetTime.TabIndex = 6;
-            this.lbTargetTime.Text = "Target Time (60)";
-            this.lbTargetTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbMessage
-            // 
-            this.lbMessage.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.lbMessage.BackColor = System.Drawing.SystemColors.Control;
-            this.lbMessage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbMessage.Font = new System.Drawing.Font("Traditional Arabic", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.lbMessage.ForeColor = System.Drawing.Color.Navy;
-            this.lbMessage.Location = new System.Drawing.Point(200, 95);
-            this.lbMessage.Name = "lbMessage";
-            this.lbMessage.Size = new System.Drawing.Size(1595, 196);
-            this.lbMessage.TabIndex = 7;
-            this.lbMessage.Text = "Message";
-            this.lbMessage.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.historyToolStripMenuItem.Image = global::PomodoroApp.Properties.Resources.statistics;
+            this.historyToolStripMenuItem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.historyToolStripMenuItem.Name = "historyToolStripMenuItem";
+            this.historyToolStripMenuItem.Size = new System.Drawing.Size(204, 44);
+            this.historyToolStripMenuItem.Text = "Statistics";
+            this.historyToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.historyToolStripMenuItem.Click += new System.EventHandler(this.historyToolStripMenuItem_Click);
             // 
             // mainScreen
             // 
@@ -202,6 +213,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Pomodoro";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.mainScreen_FormClosing);
             this.Load += new System.EventHandler(this.mainScreen_Load);
             this.MainMenu.ResumeLayout(false);
             this.MainMenu.PerformLayout();
@@ -223,6 +235,7 @@
         private System.Windows.Forms.ToolStripMenuItem messagesToolStripMenuItem;
         private System.Windows.Forms.Label lbMessage;
         private System.Windows.Forms.ToolStripMenuItem speakersToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem historyToolStripMenuItem;
     }
 }
 

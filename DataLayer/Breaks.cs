@@ -1,0 +1,86 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataLayer
+{
+    public class Breaks
+    {
+        public static int AddNewBreak(int SessionID,DateTime StartTime)
+        {
+            int newID = -1;
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var query = @"insert into Breaks (StartTime,SessionID) values (@StartTime,@SessionID);
+                select Scope_Identity();";
+
+                using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                {
+                    cmd.Parameters.AddWithValue("StartTime", StartTime);
+                    cmd.Parameters.AddWithValue("SessionID", SessionID);
+
+
+                    try
+                    {
+                        sqlConnection.Open();
+
+                        var ID = cmd.ExecuteScalar();
+                        int.TryParse(ID.ToString(), out newID);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't add new Break cuz " + ex.Message);
+                    }
+
+
+                }
+
+            }
+
+
+            return newID;
+        }
+
+        public static bool UpdateBreakEndTime(int ID, DateTime EndTime,int BreakTime)
+        {
+            bool isUpdated = false;
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var query = @"Update Breaks
+                        set EndTime=@EndTime,
+                            BreakTime=@BreakTime
+                        where ID=@ID";
+
+                using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                {
+                    cmd.Parameters.AddWithValue("ID", ID);
+                    cmd.Parameters.AddWithValue("EndTime", EndTime);
+                    cmd.Parameters.AddWithValue("BreakTime", BreakTime);
+
+
+                    try
+                    {
+                        sqlConnection.Open();
+
+                        isUpdated = cmd.ExecuteNonQuery() > 0;
+
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't Update the Break cuz " + ex.Message);
+                    }
+
+
+                }
+
+            }
+
+
+            return isUpdated;
+        }
+
+    }
+}
