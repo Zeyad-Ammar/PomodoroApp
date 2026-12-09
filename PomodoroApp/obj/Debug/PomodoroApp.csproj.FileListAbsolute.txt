@@ -46,3 +46,4 @@ D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmAddEditMessage.re
 D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmSpeakersConfig.resources
 D:\VSProjects\PomodoroApp\PomodoroApp\bin\Debug\App.config
 D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmStatistics.resources
+D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmStudyBlocksHistory.resources

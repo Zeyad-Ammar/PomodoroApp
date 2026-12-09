@@ -47,6 +47,7 @@
     <Compile Include="DatabaseAccess.cs" />
     <Compile Include="EncouragementMessages.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Statistics.cs" />
     <Compile Include="StudyBlocks.cs" />
     <Compile Include="StudySessions.cs" />
   </ItemGroup>

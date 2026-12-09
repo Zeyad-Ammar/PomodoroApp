@@ -53,19 +53,6 @@ namespace BussinessLayer
             return EncouragementMessages.DeleteMessage(ID);
         }
 
-        private static bool IsRightToLeft(string text)
-        {
-            foreach (char c in text)
-            {
-                if (char.IsLetter(c))
-                {
-                    return c >= '\u0590' && c <= '\u08FF';
-                }
-            }
-
-            return false;
-        }
-       
         
         public static string GetRandomMessage()
         {

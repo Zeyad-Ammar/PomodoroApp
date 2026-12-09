@@ -45,6 +45,7 @@
     <Compile Include="Break.cs" />
     <Compile Include="EncouragementMessage.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Statistics.cs" />
     <Compile Include="StudyBlock.cs" />
     <Compile Include="StudySession.cs" />
   </ItemGroup>

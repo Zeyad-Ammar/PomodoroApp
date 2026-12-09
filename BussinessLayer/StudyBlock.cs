@@ -36,10 +36,12 @@ namespace BussinessLayer
             DataLayer.StudyBlocks.UpdateStudyBlockEndTime(ID, DateTime.Now);
         }
 
-
+     
         public static DataTable GetAllStudyBlocks()
         {
-            return DataLayer.StudyBlocks.GetAllStudyBlocks();
+
+            return  DataLayer.StudyBlocks.GetAllStudyBlocks();
+
         }
 
     }

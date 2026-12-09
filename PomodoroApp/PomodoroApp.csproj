@@ -159,6 +159,12 @@
     <Compile Include="frmSpeakersConfig.Designer.cs">
       <DependentUpon>frmSpeakersConfig.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmStudyBlocksHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmStudyBlocksHistory.Designer.cs">
+      <DependentUpon>frmStudyBlocksHistory.cs</DependentUpon>
+    </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Speakers.cs" />
@@ -182,6 +188,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmSpeakersConfig.resx">
       <DependentUpon>frmSpeakersConfig.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmStudyBlocksHistory.resx">
+      <DependentUpon>frmStudyBlocksHistory.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
@@ -242,6 +251,9 @@
     <None Include="Resources\loud-speaker.png" />
     <None Include="Resources\file.png" />
     <None Include="Resources\statistics.png" />
+    <None Include="Resources\remove1.png" />
+    <None Include="Resources\Close 32.png" />
+    <None Include="Resources\Close 64.png" />
     <Content Include="Sounds\alarm1.wav">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
