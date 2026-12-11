@@ -695,7 +695,7 @@
             this.btnFilter.BackColor = System.Drawing.Color.LightSeaGreen;
             this.btnFilter.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFilter.ForeColor = System.Drawing.Color.White;
-            this.btnFilter.Location = new System.Drawing.Point(11, 183);
+            this.btnFilter.Location = new System.Drawing.Point(11, 175);
             this.btnFilter.Name = "btnFilter";
             this.btnFilter.Size = new System.Drawing.Size(227, 62);
             this.btnFilter.TabIndex = 24;
@@ -723,7 +723,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Statistics";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.Load += new System.EventHandler(this.frmStatistics_Load);
+            this.Shown += new System.EventHandler(this.frmStatistics_Shown);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);

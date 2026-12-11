@@ -54,9 +54,9 @@ namespace BussinessLayer
         }
 
         
-        public static string GetRandomMessage()
+        public static async Task<string> GetRandomMessage(string lastDisplayedMessage)
         {
-            return  EncouragementMessages.GetRandomMessage();
+            return  await EncouragementMessages.GetRandomMessage(lastDisplayedMessage);
         }
         public static bool EditMessage(int ID,string EditedMessage)
         {

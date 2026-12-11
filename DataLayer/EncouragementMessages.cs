@@ -119,25 +119,25 @@ namespace DataLayer
             return isEdited;
         }
 
-        public static string GetRandomMessage()
+        public static async Task<string> GetRandomMessage(string lastDisplayedMessage)
         {
             string message="";
 
             using (SqlConnection connection = new SqlConnection(DatabaseAccess.ConnectionString))
             {
-                string query = @"select top(1) EM.message from EncouragementMessages as EM
+                string query = @"select top(1) EM.message from EncouragementMessages as EM where EM.message<>@lastDisplayedMessage
                 order by NEWID();
                 ";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
 
-                    
+                    command.Parameters.AddWithValue("@lastDisplayedMessage", lastDisplayedMessage);
 
                     try
                     {
-                        connection.Open();
-                         var randomMessage= command.ExecuteScalar();
+                         await connection.OpenAsync();
+                         var randomMessage=await command.ExecuteScalarAsync();
 
                         if (randomMessage != null)
                         {
@@ -147,7 +147,7 @@ namespace DataLayer
                     }
                     catch (Exception ex)
                     {
-                        throw new Exception("An error happens " + ex.Message);
+                        throw new Exception("An error happens when try get random message" , ex);
                     }
 
                 }

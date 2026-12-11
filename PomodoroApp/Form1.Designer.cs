@@ -36,12 +36,12 @@
             this.btnPause = new System.Windows.Forms.Button();
             this.lbSessionsCounter = new System.Windows.Forms.Label();
             this.MainMenu = new System.Windows.Forms.MenuStrip();
-            this.lbTargetTime = new System.Windows.Forms.Label();
-            this.lbMessage = new System.Windows.Forms.Label();
             this.settingsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.messagesToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.speakersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.historyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.lbTargetTime = new System.Windows.Forms.Label();
+            this.lbMessage = new System.Windows.Forms.Label();
             this.MainMenu.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -122,34 +122,6 @@
             this.MainMenu.TabIndex = 5;
             this.MainMenu.Text = "Menu";
             // 
-            // lbTargetTime
-            // 
-            this.lbTargetTime.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.lbTargetTime.BackColor = System.Drawing.Color.Transparent;
-            this.lbTargetTime.Font = new System.Drawing.Font("Times New Roman", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.lbTargetTime.ForeColor = System.Drawing.Color.Green;
-            this.lbTargetTime.Location = new System.Drawing.Point(628, 563);
-            this.lbTargetTime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lbTargetTime.Name = "lbTargetTime";
-            this.lbTargetTime.Size = new System.Drawing.Size(739, 45);
-            this.lbTargetTime.TabIndex = 6;
-            this.lbTargetTime.Text = "Target Time (60)";
-            this.lbTargetTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lbMessage
-            // 
-            this.lbMessage.Anchor = System.Windows.Forms.AnchorStyles.Top;
-            this.lbMessage.BackColor = System.Drawing.SystemColors.Control;
-            this.lbMessage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lbMessage.Font = new System.Drawing.Font("Traditional Arabic", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
-            this.lbMessage.ForeColor = System.Drawing.Color.Navy;
-            this.lbMessage.Location = new System.Drawing.Point(200, 95);
-            this.lbMessage.Name = "lbMessage";
-            this.lbMessage.Size = new System.Drawing.Size(1595, 196);
-            this.lbMessage.TabIndex = 7;
-            this.lbMessage.Text = "Message";
-            this.lbMessage.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
             // settingsToolStripMenuItem
             // 
             this.settingsToolStripMenuItem.BackColor = System.Drawing.Color.Transparent;
@@ -193,6 +165,34 @@
             this.historyToolStripMenuItem.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.historyToolStripMenuItem.Click += new System.EventHandler(this.historyToolStripMenuItem_Click);
             // 
+            // lbTargetTime
+            // 
+            this.lbTargetTime.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lbTargetTime.BackColor = System.Drawing.Color.Transparent;
+            this.lbTargetTime.Font = new System.Drawing.Font("Times New Roman", 24F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
+            this.lbTargetTime.ForeColor = System.Drawing.Color.Green;
+            this.lbTargetTime.Location = new System.Drawing.Point(628, 563);
+            this.lbTargetTime.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lbTargetTime.Name = "lbTargetTime";
+            this.lbTargetTime.Size = new System.Drawing.Size(739, 45);
+            this.lbTargetTime.TabIndex = 6;
+            this.lbTargetTime.Text = "Target Time (60)";
+            this.lbTargetTime.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            // 
+            // lbMessage
+            // 
+            this.lbMessage.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.lbMessage.BackColor = System.Drawing.SystemColors.Control;
+            this.lbMessage.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lbMessage.Font = new System.Drawing.Font("Traditional Arabic", 22.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(178)));
+            this.lbMessage.ForeColor = System.Drawing.Color.Navy;
+            this.lbMessage.Location = new System.Drawing.Point(200, 95);
+            this.lbMessage.Name = "lbMessage";
+            this.lbMessage.Size = new System.Drawing.Size(1595, 196);
+            this.lbMessage.TabIndex = 7;
+            this.lbMessage.Text = "Encouragement Message";
+            this.lbMessage.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
             // mainScreen
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -215,6 +215,7 @@
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.mainScreen_FormClosing);
             this.Load += new System.EventHandler(this.mainScreen_Load);
+            this.Shown += new System.EventHandler(this.mainScreen_Shown);
             this.MainMenu.ResumeLayout(false);
             this.MainMenu.PerformLayout();
             this.ResumeLayout(false);

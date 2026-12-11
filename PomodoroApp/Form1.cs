@@ -27,6 +27,7 @@ namespace PomodoroApp
         private int _timeInSec = 0;
         private int _addedTimeInMins = 0;
 
+        private string _lastDisplayedMessage="";
         
         private AudioFileReader alarmSound;
         private WasapiOut outputDevice;
@@ -57,7 +58,6 @@ namespace PomodoroApp
             AppSettings.LoadTimeSettings();
             AppSettings.LoadSpeakersSettings();
 
-            lbMessage.Text = EncouragementMessage.GetRandomMessage();
 
             UpdateTargetTimeLabel();
 
@@ -182,7 +182,7 @@ namespace PomodoroApp
 
 
         }
-        private void EndBreak()
+        private async Task EndBreak()
         {
 
             _isFocusSession = true;
@@ -197,7 +197,7 @@ namespace PomodoroApp
             btnStart.Text = "Start Focus";
             MainMenu.Enabled = true;
 
-            lbMessage.Text =  EncouragementMessage.GetRandomMessage();
+            lbMessage.Text = await EncouragementMessage.GetRandomMessage(_lastDisplayedMessage);
 
         }
 
@@ -317,6 +317,11 @@ namespace PomodoroApp
         {
             var frmHistory= new frmStatistics();
             frmHistory.Show();
+        }
+
+        private async void mainScreen_Shown(object sender, EventArgs e)
+        {
+            lbMessage.Text = await EncouragementMessage.GetRandomMessage(_lastDisplayedMessage);
         }
     }
 }

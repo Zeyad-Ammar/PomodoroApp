@@ -26,57 +26,51 @@ namespace PomodoroApp
             this.Close();
         }
 
-        private void SetUI(DateTime? fromDate=null,DateTime? toDate=null)
+        private void UpdateStatistics()
         {
+            lbTotalTimeOfStudyingValue.Text = _statistics.totalTimeStudying.ToString();
 
-            _statistics = Statistics.GetStatisticsDashboardData(fromDate,toDate);
+            lbTotalSessionsValue.Text = _statistics.totalSessions.ToString();
+            lbMaxSessionTimeValue.Text = _statistics.maxSessionTime.ToString();
+            lbAvgSessionTimeValue.Text = _statistics.avgSessionTime.ToString();
+            lbMinSessionTimeValue.Text = _statistics.minSessionTime.ToString();
 
-          
+            lbTotalShortBreaksValue.Text = _statistics.totalShortBreaks.ToString();
+            lbMaxShortBreakTimeValue.Text = _statistics.maxShortBreaksTime.ToString();
+            lbAvgShortBreakTimeValue.Text = _statistics.avgShortBreaksTime.ToString();
+            lbMinShortBreakTimeValue.Text = _statistics.minShortBreaksTime.ToString();
 
-            if(fromDate==null)
-                dtpFromDate.Value= _statistics.minDate;
-            if(toDate==null)
+            lbTotalLongBreaksValue.Text = _statistics.totalLongBreaks.ToString();
+            lbMaxLongBreaksTimeValue.Text = _statistics.maxLongBreaksTime.ToString();
+            lbAvgLongBreakTimeValue.Text = _statistics.avgLongBreaksTime.ToString();
+            lbMinLongBreakTimeValue.Text = _statistics.minLongBreaksTime.ToString();
+
+            lbTotalStudyBlocksValue.Text = _statistics.totalStudyBlocks.ToString();
+            lbMaxSessionsInStudyBlockValue.Text = _statistics.maxSessionsInStudyBlock.ToString();
+            lbAvgSessionsPerStudyBlockValue.Text = _statistics.avgSessionsPerStudyBlock.ToString();
+            lbMinSessionsInStudyBlockValue.Text = _statistics.minSessionsInStudyBlock.ToString();
+
+        }
+        private void SetDateTimePickerMinMax()
+        {
+            if (_statistics.fromDate == null)
+                dtpFromDate.Value = _statistics.minDate;
+            if (_statistics.toDate == null)
                 dtpToDate.Value = DateTime.Now;
 
 
             dtpFromDate.MinDate = dtpToDate.MinDate = _statistics.minDate;
             dtpToDate.MaxDate = dtpFromDate.MaxDate = DateTime.Now;
-
-            lbTotalTimeOfStudyingValue.Text = _statistics.totalTimeStudying.ToString();
-
-            lbTotalSessionsValue.Text = _statistics.totalSessions.ToString();
-            lbMaxSessionTimeValue.Text = _statistics.maxSessionTime.ToString();
-            lbAvgSessionTimeValue.Text= _statistics.avgSessionTime.ToString();
-            lbMinSessionTimeValue.Text= _statistics.minSessionTime.ToString();
-
-            lbTotalShortBreaksValue.Text = _statistics.totalShortBreaks.ToString();
-            lbMaxShortBreakTimeValue.Text= _statistics.maxShortBreaksTime.ToString();
-            lbAvgShortBreakTimeValue.Text= _statistics.avgShortBreaksTime.ToString();
-            lbMinShortBreakTimeValue.Text= _statistics.minShortBreaksTime.ToString();
-
-            lbTotalLongBreaksValue.Text= _statistics.totalLongBreaks.ToString();
-            lbMaxLongBreaksTimeValue.Text= _statistics.maxLongBreaksTime.ToString();
-            lbAvgLongBreakTimeValue.Text= _statistics.avgLongBreaksTime.ToString();
-            lbMinLongBreakTimeValue.Text= _statistics.minLongBreaksTime.ToString();
-
-            lbTotalStudyBlocksValue.Text= _statistics.totalStudyBlocks.ToString();
-            lbMaxSessionsInStudyBlockValue.Text= _statistics.maxSessionsInStudyBlock.ToString();
-            lbAvgSessionsPerStudyBlockValue.Text=_statistics.avgSessionsPerStudyBlock.ToString();
-            lbMinSessionsInStudyBlockValue.Text= _statistics.minSessionsInStudyBlock.ToString();
-
-
-
-
         }
-        private void frmStatistics_Load(object sender, EventArgs e)
+        private async Task SetUI(DateTime? fromDate=null,DateTime? toDate=null)
         {
-            SetUI();
 
+            _statistics = await Statistics.GetStatisticsDashboardData(fromDate,toDate);
 
+            SetDateTimePickerMinMax();
+            UpdateStatistics();
 
         }
-
-       
 
         private void dtpFromDate_ValueChanged(object sender, EventArgs e)
         {
@@ -88,9 +82,9 @@ namespace PomodoroApp
             dtpFromDate.MaxDate=dtpToDate.Value;
         }
 
-        private void btnFilter_Click(object sender, EventArgs e)
+        private async void btnFilter_Click(object sender, EventArgs e)
         {
-            SetUI(dtpFromDate.Value, dtpToDate.Value);
+          await SetUI(dtpFromDate.Value, dtpToDate.Value);
         }
 
         private void btnStudyBlocksHistory_Click(object sender, EventArgs e)
@@ -98,6 +92,11 @@ namespace PomodoroApp
             frmStudyBlocksHistory frmStudyBlocksHistory = new frmStudyBlocksHistory();
 
             frmStudyBlocksHistory.Show();
+        }
+
+        private async void frmStatistics_Shown(object sender, EventArgs e)
+        {
+             await SetUI();
         }
     }
 }

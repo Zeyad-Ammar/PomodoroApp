@@ -36,45 +36,36 @@ namespace BussinessLayer
 
 
 
-        public static Statistics GetStatisticsDashboardData(DateTime? fromDate = null, DateTime? toDate = null)
+        public static async Task<Statistics> GetStatisticsDashboardData(DateTime? fromDate = null, DateTime? toDate = null)
         {
 
-            DateTime minDate = DateTime.Now;
-            int totalTimeStudying = 0,
-             totalSessions = 0, maxSessionsTime = 0, avgSessionsTime = 0, minSessionsTime = 0,
-             totalShortBreaks = 0, maxShortBreaksTime = 0, avgShortBreaksTime = 0, minShortBreaksTime = 0,
-             totalLongBreaks = 0, maxLongBreaksTime = 0, avgLongBreaksTime = 0, minLongBreaksTime = 0,
-             totalStudyBlocks = 0, maxSessionsPerStudyBlock = 0, avgSessionsPerStudyBlock = 0, minSessionsPerStudyBlock = 0;
+            
             {
-                DataLayer.Statistics.GetStatisticsDashboard(fromDate, toDate, ref minDate, ref totalTimeStudying,
-            ref totalSessions, ref maxSessionsTime, ref avgSessionsTime, ref minSessionsTime,
-            ref totalShortBreaks, ref maxShortBreaksTime, ref avgShortBreaksTime, ref minShortBreaksTime,
-            ref totalLongBreaks, ref maxLongBreaksTime, ref avgLongBreaksTime, ref minLongBreaksTime,
-            ref totalStudyBlocks, ref maxSessionsPerStudyBlock, ref avgSessionsPerStudyBlock, ref minSessionsPerStudyBlock);
+               var StatisticsDTO= await DataLayer.Statistics.GetStatisticsDashboard(fromDate, toDate);
 
 
                 return new Statistics()
                 {
                     fromDate = fromDate,
                     toDate = toDate,
-                    minDate = minDate,
-                    totalTimeStudying = totalTimeStudying,
-                    totalSessions = totalSessions,
-                    maxSessionTime = maxSessionsTime,
-                    avgSessionTime = avgSessionsTime,
-                    minSessionTime = minSessionsTime,
-                    totalShortBreaks = totalShortBreaks,
-                    maxShortBreaksTime = maxShortBreaksTime,
-                    avgShortBreaksTime = avgShortBreaksTime,
-                    minShortBreaksTime = minShortBreaksTime,
-                    totalLongBreaks = totalLongBreaks,
-                    maxLongBreaksTime = maxLongBreaksTime,
-                    avgLongBreaksTime = avgLongBreaksTime,
-                    minLongBreaksTime = minLongBreaksTime,
-                    totalStudyBlocks = totalStudyBlocks,
-                    maxSessionsInStudyBlock = maxSessionsPerStudyBlock,
-                    avgSessionsPerStudyBlock = avgSessionsPerStudyBlock,
-                    minSessionsInStudyBlock = minSessionsPerStudyBlock
+                    minDate = StatisticsDTO.minDate,
+                    totalTimeStudying = StatisticsDTO.totalTimeStudying,
+                    totalSessions = StatisticsDTO.totalSessions,
+                    maxSessionTime = StatisticsDTO.maxSessionsTime,
+                    avgSessionTime = StatisticsDTO.avgSessionsTime,
+                    minSessionTime = StatisticsDTO.minSessionsTime,
+                    totalShortBreaks = StatisticsDTO.totalShortBreaks,
+                    maxShortBreaksTime = StatisticsDTO.maxShortBreaksTime,
+                    avgShortBreaksTime = StatisticsDTO.avgShortBreaksTime,
+                    minShortBreaksTime = StatisticsDTO.minShortBreaksTime,
+                    totalLongBreaks = StatisticsDTO.totalLongBreaks,
+                    maxLongBreaksTime = StatisticsDTO.maxLongBreaksTime,
+                    avgLongBreaksTime = StatisticsDTO.avgLongBreaksTime,
+                    minLongBreaksTime = StatisticsDTO.minLongBreaksTime,
+                    totalStudyBlocks = StatisticsDTO.totalStudyBlocks,
+                    maxSessionsInStudyBlock = StatisticsDTO.maxSessionsPerStudyBlock,
+                    avgSessionsPerStudyBlock = StatisticsDTO.avgSessionsPerStudyBlock,
+                    minSessionsInStudyBlock = StatisticsDTO.minSessionsPerStudyBlock
 
                 };
 
