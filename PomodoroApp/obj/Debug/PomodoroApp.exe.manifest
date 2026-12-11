@@ -43,14 +43,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BussinessLayer.dll" size="17920">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BussinessLayer.dll" size="18432">
       <assemblyIdentity name="BussinessLayer" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>6MjgCm2Lq8J6IpW5VaadJcVGzFbXBcpFLBljOYjti78=</dsig:DigestValue>
+        <dsig:DigestValue>o3L1FH8Y5TLq6OM/72LMxFsS+s6CaN4VOM02XsyKmLw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -62,7 +62,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>Nbqc2E+8bC6sxuWcHAkSCq1xQ9er1huZHaA2NVdilXg=</dsig:DigestValue>
+        <dsig:DigestValue>GvHW3vm7eYmTTzNeJdSXFqqpAOJQw32FC/xYPh/coNw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -163,14 +163,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2466728">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2470824">
       <assemblyIdentity name="PomodoroApp" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>vkizx08BVDdh+amIB7oA2I72sj7tbRcKvl8ioM4FD4o=</dsig:DigestValue>
+        <dsig:DigestValue>0C96GFbkFj1COjz23oldgDp6qz3qpiqerYrsxeqgJZ4=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

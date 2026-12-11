@@ -595,6 +595,7 @@
             this.btnSessionsHistory.TabIndex = 14;
             this.btnSessionsHistory.Text = "Sessions History";
             this.btnSessionsHistory.UseVisualStyleBackColor = false;
+            this.btnSessionsHistory.Click += new System.EventHandler(this.btnSessionsHistory_Click);
             // 
             // btnBreaksHistory
             // 

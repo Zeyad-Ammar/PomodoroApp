@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -86,6 +87,44 @@ namespace DataLayer
             return isUpdated;
         }
 
+
+        public static DataTable GetAllStudySessions()
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var storedProcedure = @"SP_SessionsHistory";
+
+                using (SqlCommand cmd = new SqlCommand(storedProcedure, sqlConnection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+
+                    try
+                    {
+                        sqlConnection.Open();
+
+                        var reader = cmd.ExecuteReader();
+
+                        if (reader != null)
+                        {
+                            dt.Load(reader);
+                        }
+
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't get the study Sessions cuz " , ex);
+                    }
+
+
+                }
+
+            }
+
+
+            return dt;
+        }
 
     }
 }

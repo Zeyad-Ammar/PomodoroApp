@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -40,6 +41,11 @@ namespace BussinessLayer
         {
             EndTime = DateTime.Now;
             DataLayer.StudySessions.UpdateEndTimeStudySession(ID, EndTime.Value ,SessionTime);
+        }
+
+        public static DataTable GetAllStudySessions()
+        {
+            return DataLayer.StudySessions.GetAllStudySessions();
         }
 
     }

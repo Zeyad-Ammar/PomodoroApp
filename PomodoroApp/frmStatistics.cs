@@ -98,5 +98,11 @@ namespace PomodoroApp
         {
              await SetUI();
         }
+
+        private void btnSessionsHistory_Click(object sender, EventArgs e)
+        {
+            frmStudySessionsHistory frmStudySessionsHistory = new frmStudySessionsHistory();
+            frmStudySessionsHistory.Show();
+        }
     }
 }
