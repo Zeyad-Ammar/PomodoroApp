@@ -46,7 +46,7 @@ namespace DataLayer
                 Direction = ParameterDirection.Output
             };
 
-        public static async Task<StatisticsDTO>  GetStatisticsDashboard(DateTime? fromDate,DateTime? toDate)
+        public static async Task<StatisticsDTO>  GetStatisticsDashboardAsync(DateTime? fromDate,DateTime? toDate)
         {
 
             var retObj = new StatisticsDTO();

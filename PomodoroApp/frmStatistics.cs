@@ -62,10 +62,10 @@ namespace PomodoroApp
             dtpFromDate.MinDate = dtpToDate.MinDate = _statistics.minDate;
             dtpToDate.MaxDate = dtpFromDate.MaxDate = DateTime.Now;
         }
-        private async Task SetUI(DateTime? fromDate=null,DateTime? toDate=null)
+        private async Task UpdateUIAsync(DateTime? fromDate=null,DateTime? toDate=null)
         {
 
-            _statistics = await Statistics.GetStatisticsDashboardData(fromDate,toDate);
+            _statistics = await Statistics.GetStatisticsDashboardDataAsync(fromDate,toDate);
 
             SetDateTimePickerMinMax();
             UpdateStatistics();
@@ -84,7 +84,7 @@ namespace PomodoroApp
 
         private async void btnFilter_Click(object sender, EventArgs e)
         {
-          await SetUI(dtpFromDate.Value, dtpToDate.Value);
+          await UpdateUIAsync(dtpFromDate.Value, dtpToDate.Value);
         }
 
         private void btnStudyBlocksHistory_Click(object sender, EventArgs e)
@@ -94,9 +94,9 @@ namespace PomodoroApp
             frmStudyBlocksHistory.Show();
         }
 
-        private async void frmStatistics_Shown(object sender, EventArgs e)
+        private async void frmStatistics_ShownAsync(object sender, EventArgs e)
         {
-             await SetUI();
+             await UpdateUIAsync();
         }
 
         private void btnSessionsHistory_Click(object sender, EventArgs e)

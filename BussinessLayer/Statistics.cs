@@ -36,12 +36,12 @@ namespace BussinessLayer
 
 
 
-        public static async Task<Statistics> GetStatisticsDashboardData(DateTime? fromDate = null, DateTime? toDate = null)
+        public static async Task<Statistics> GetStatisticsDashboardDataAsync(DateTime? fromDate = null, DateTime? toDate = null)
         {
 
             
             {
-               var StatisticsDTO= await DataLayer.Statistics.GetStatisticsDashboard(fromDate, toDate);
+               var StatisticsDTO= await DataLayer.Statistics.GetStatisticsDashboardAsync(fromDate, toDate);
 
 
                 return new Statistics()
