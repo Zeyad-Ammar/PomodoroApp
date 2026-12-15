@@ -182,7 +182,7 @@ namespace PomodoroApp
 
 
         }
-        private async Task EndBreak()
+        private async Task EndBreakAsync()
         {
 
             _isFocusSession = true;
@@ -242,7 +242,7 @@ namespace PomodoroApp
             }
             else if (!_isFocusSession && timeInMin == AppSettings.TargetBreakTime(_sessionNumber - 1, _addedTimeInMins))
             {
-                    EndBreak();
+                   var task= EndBreakAsync();
             }
 
 
@@ -315,8 +315,8 @@ namespace PomodoroApp
 
         private void historyToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            var frmHistory= new frmStatistics();
-            frmHistory.Show();
+            var frmStatistics = new frmStatistics();
+            frmStatistics.Show();
         }
 
         private async void mainScreen_Shown(object sender, EventArgs e)

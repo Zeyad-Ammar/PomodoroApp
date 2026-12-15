@@ -40,7 +40,7 @@ namespace BussinessLayer
         {
 
             
-            {
+            
                var StatisticsDTO= await DataLayer.Statistics.GetStatisticsDashboardAsync(fromDate, toDate);
 
 
@@ -69,7 +69,7 @@ namespace BussinessLayer
 
                 };
 
-            }
+            
 
 
 
