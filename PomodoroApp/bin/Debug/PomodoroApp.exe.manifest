@@ -43,26 +43,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BussinessLayer.dll" size="18944">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BussinessLayer.dll" size="27648">
       <assemblyIdentity name="BussinessLayer" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>nrNp3k/6KY76cVSzNBHFGrU3eon3Rgwl1mJfAJ2Iaxs=</dsig:DigestValue>
+        <dsig:DigestValue>WWH46hZibqX53p7QW7UaJLqUmmfq3shDK9flI4HgZZE=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DataLayer.dll" size="26112">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DataLayer.dll" size="38400">
       <assemblyIdentity name="DataLayer" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>uNNH5D2YiEsgw5MOyANsXgXH1WOr9hf+OmHgD82Mj4M=</dsig:DigestValue>
+        <dsig:DigestValue>XNMrZem9xPdBQm8g4hSqlscIgxsleWkcKNoALV5J+wA=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -163,14 +163,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2475432">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2482088">
       <assemblyIdentity name="PomodoroApp" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>SSsYZlykwQ/RKJLRVH2+Z/ygeAFfZFOyxJAnZs8/9zo=</dsig:DigestValue>
+        <dsig:DigestValue>yYrUMvDJkCZ3JvDxYHceNRSzvU5zqVajepZ1zbHcJmo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

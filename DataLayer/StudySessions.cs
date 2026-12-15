@@ -11,7 +11,7 @@ namespace DataLayer
     public class StudySessions
     {
        
-        public static int AddNewStudySession(int StudyBlockID,DateTime StartTime)
+        public static async Task<int> AddNewStudySessionAsync(int StudyBlockID,DateTime StartTime)
         {
             int newID = -1;
 
@@ -29,9 +29,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        var ID = cmd.ExecuteScalar();
+                        var ID =await cmd.ExecuteScalarAsync();
 
                         int.TryParse(ID.ToString(), out newID);
 
@@ -50,7 +50,7 @@ namespace DataLayer
         }
 
 
-        public static bool UpdateEndTimeStudySession(int sessionID,DateTime EndTime,int SessionTime)
+        public static async Task<bool> UpdateEndTimeStudySessionAsync(int sessionID,DateTime EndTime,int SessionTime)
         {
 
             bool isUpdated = false;
@@ -69,9 +69,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        isUpdated = cmd.ExecuteNonQuery() > 0;
+                        isUpdated =await cmd.ExecuteNonQueryAsync() > 0;
 
                     }
                     catch (Exception ex)
@@ -88,7 +88,7 @@ namespace DataLayer
         }
 
 
-        public static DataTable GetAllStudySessions()
+        public static async Task<DataTable> GetAllStudySessionsAsync()
         {
             DataTable dt = new DataTable();
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -102,9 +102,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        var reader = cmd.ExecuteReader();
+                        var reader = await cmd.ExecuteReaderAsync();
 
                         if (reader != null)
                         {

@@ -10,7 +10,7 @@ namespace DataLayer
 {
     public class StudyBlocks
     {
-        public static int AddNewStudyBlock(DateTime StartTime)
+        public static async Task<int> AddNewStudyBlockAsync(DateTime StartTime)
         {
             int newID = -1;
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -24,9 +24,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        var ID=cmd.ExecuteScalar();
+                        var ID=cmd.ExecuteScalarAsync();
                         int.TryParse(ID.ToString(),out newID);
                     }
                     catch (Exception ex) {
@@ -42,7 +42,7 @@ namespace DataLayer
             return newID;
         }
 
-        public static bool UpdateStudyBlockEndTime(int ID,DateTime EndTime)
+        public static async Task<bool> UpdateStudyBlockEndTimeAsync(int ID,DateTime EndTime)
         {
             bool isUpdated = false;
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -58,9 +58,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                         isUpdated = cmd.ExecuteNonQuery() > 0 ;
+                         isUpdated =await cmd.ExecuteNonQueryAsync() > 0 ;
 
                     }
                     catch (Exception ex)
@@ -78,7 +78,7 @@ namespace DataLayer
         }
 
 
-        public static DataTable GetAllStudyBlocks()
+        public static async Task<DataTable> GetAllStudyBlocksAsync()
         {
             DataTable dt = new DataTable();
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -92,9 +92,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        var reader = cmd.ExecuteReader();
+                        var reader =await cmd.ExecuteReaderAsync();
 
                         if (reader != null) { 
                             dt.Load(reader);

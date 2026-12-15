@@ -39,18 +39,17 @@ namespace PomodoroApp
         private StudySession _currentStudySession;
 
         private Break _currentBreak;
-        public mainScreen()
+        public  mainScreen()
         {
             InitializeComponent();
              _soundsPath = Path.Combine( AppDomain.CurrentDomain.BaseDirectory,"Sounds");
-            _currentStudyBlock= BussinessLayer.StudyBlock.CreateNewStudyBlock();
 
 
           
         }
 
         
-        private void mainScreen_Load(object sender, EventArgs e)
+        private async void mainScreen_Load(object sender, EventArgs e)
         {
 
             btnPause.Enabled = false;
@@ -58,12 +57,13 @@ namespace PomodoroApp
             AppSettings.LoadTimeSettings();
             AppSettings.LoadSpeakersSettings();
 
+            _currentStudyBlock = await BussinessLayer.StudyBlock.CreateNewStudyBlockAsync();
 
             UpdateTargetTimeLabel();
 
            
         }
-        private void btnStart_Click(object sender, EventArgs e)
+        private async void btnStart_Click(object sender, EventArgs e)
         {
 
             StopAlarm();
@@ -77,11 +77,11 @@ namespace PomodoroApp
 
             if (_isFocusSession)
             {
-                _currentStudySession=BussinessLayer.StudySession.CreateNewSession(_currentStudyBlock.ID);
+                _currentStudySession=await BussinessLayer.StudySession.CreateNewSessionAsync(_currentStudyBlock.ID);
             }
             else
             {
-                _currentBreak=BussinessLayer.Break.CreateNewBreak(_currentStudySession.ID);
+                _currentBreak=await BussinessLayer.Break.CreateNewBreakAsync(_currentStudySession.ID);
             }
            
 
@@ -171,7 +171,7 @@ namespace PomodoroApp
             ShowExtraTimeForm();
             btnPause.Enabled = false;
             btnStart.Enabled = true;
-            _currentStudySession.EndSession(AppSettings.TargetFocusTime(_addedTimeInMins));
+            _currentStudySession.EndSessionAsync(AppSettings.TargetFocusTime(_addedTimeInMins));
             _sessionNumber++;
             MainMenu.Enabled = true;
 
@@ -197,7 +197,7 @@ namespace PomodoroApp
             btnStart.Text = "Start Focus";
             MainMenu.Enabled = true;
 
-            lbMessage.Text = await EncouragementMessage.GetRandomMessage(_lastDisplayedMessage);
+            lbMessage.Text = await EncouragementMessage.GetRandomMessageAsync(_lastDisplayedMessage);
 
         }
 
@@ -297,19 +297,19 @@ namespace PomodoroApp
         }
 
        
-        private void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        private async void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            _currentStudyBlock.EndStudyBlock();
+            await _currentStudyBlock.EndStudyBlockAsync();
 
             int timeInMin = _timeInSec / 60;
             if (_currentBreak != null && _currentBreak.EndTime == null)
             {
-                _currentBreak.EndBreak(timeInMin);
+              await  _currentBreak.EndBreak(timeInMin);
             }
             else if (_currentStudySession != null && _currentStudySession.EndTime == null)
             {
-                _currentStudySession.EndSession(timeInMin);
+               await _currentStudySession.EndSessionAsync(timeInMin);
             }
         }
 
@@ -321,7 +321,7 @@ namespace PomodoroApp
 
         private async void mainScreen_Shown(object sender, EventArgs e)
         {
-            lbMessage.Text = await EncouragementMessage.GetRandomMessage(_lastDisplayedMessage);
+            lbMessage.Text = await EncouragementMessage.GetRandomMessageAsync(_lastDisplayedMessage);
         }
     }
 }

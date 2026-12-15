@@ -13,14 +13,13 @@ namespace PomodoroApp
 {
     public partial class frmAddEditMessage : Form
     {
-        private EncouragementMessage message;
+        private EncouragementMessage _message;
+        private int _messageID;
         public frmAddEditMessage(int messageID = -1)
         {
             InitializeComponent();
-            if (messageID != -1)
-            {
-                this.message = EncouragementMessage.GetMessage(messageID);
-            }
+            _messageID = messageID;
+            
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -28,35 +27,40 @@ namespace PomodoroApp
             this.Close();
         }
 
-        private void AddMessage()
+        private async Task AddMessageAsync()
         {
-            EncouragementMessage.AddMessage(rtbMessage.Text);
+             EncouragementMessage.AddMessageAsync(rtbMessage.Text);
         }
 
-        private void EditMessage()
+        private async Task EditMessageAsync()
         {
-            EncouragementMessage.EditMessage(message.ID, rtbMessage.Text);
+             EncouragementMessage.EditMessageAsync(_message.ID, rtbMessage.Text);
         }
-        private void btnOK_Click(object sender, EventArgs e)
+        private async void btnOK_Click(object sender, EventArgs e)
         {
-            if (message != null)
+            if (_message != null)
             {
-                EditMessage();
+                 EditMessageAsync();
             }
             else
             {
-                AddMessage();
+                 AddMessageAsync();
             }
             this.Close();
         }
 
-        private void frmAddEditMessage_Load(object sender, EventArgs e)
+        private async void frmAddEditMessage_Load(object sender, EventArgs e)
         {
-            if (message != null)
+            if (_messageID != -1)
+            {
+                this._message = await EncouragementMessage.GetMessageAsync(_messageID);
+            }
+
+            if (_message != null)
             {
                 lbTitle.Text = "Edit Encouragement Message";
                 this.Text = "Edit Message";
-                rtbMessage.Text = message.message;
+                rtbMessage.Text = _message.message;
             }
             else
             {

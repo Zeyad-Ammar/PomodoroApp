@@ -16,67 +16,48 @@ namespace BussinessLayer
         public DateTime addedTime { get; private set; }
 
         public DateTime editTime { get; private set; }
-        public static int AddMessage(string message)
+        public static async Task<int> AddMessageAsync(string message)
         {
-            return EncouragementMessages.AddMessage(message);
+            return await EncouragementMessages.AddMessageAsync(message);
         }
-        private static EncouragementMessage ConvertRowToObj(DataRow row)
-        {
-            var obj = new EncouragementMessage();
-            obj.ID= (int)row["ID"];
-            obj.message = row["message"].ToString();
-            obj.addedTime = (DateTime)row["addedTime"];
-            obj.editTime = (DateTime)row["editTime"];
-
-
-            return obj;
-
-        }
-        public static List<EncouragementMessage> GetAllMessages()
+       
+        public static async Task<DataTable> GetAllMessagesAsync()
         {
             var ret= new List<EncouragementMessage>();
-            var dataTable=EncouragementMessages.GetAllMessages();
+            return await EncouragementMessages.GetAllMessagesAsync();
 
-            foreach (var item in dataTable.Rows)
-            {
-                ret.Add(ConvertRowToObj((DataRow)item));
-            }
-
-            return ret;
         }
-        public static bool DeleteMessage(int ID)
+        public static async Task<bool> DeleteMessageAsync(int ID)
         {
-            return EncouragementMessages.DeleteMessage(ID);
+            return await EncouragementMessages.DeleteMessageAsync(ID);
         }
-        public bool DeleteMessage()
+        public async Task<bool> DeleteMessageAsync()
         {
-            return EncouragementMessages.DeleteMessage(ID);
+            return await EncouragementMessages.DeleteMessageAsync(ID);
         }
 
         
-        public static async Task<string> GetRandomMessage(string lastDisplayedMessage)
+        public static async Task<string> GetRandomMessageAsync(string lastDisplayedMessage)
         {
-            return  await EncouragementMessages.GetRandomMessage(lastDisplayedMessage);
+            return  await EncouragementMessages.GetRandomMessageAsync(lastDisplayedMessage);
         }
-        public static bool EditMessage(int ID,string EditedMessage)
+        public static async Task<bool> EditMessageAsync(int ID,string EditedMessage)
         {
-            return EncouragementMessages.EditMessage(ID, EditedMessage);
+            return await EncouragementMessages.EditMessageAsync(ID, EditedMessage);
         }
-        public bool EditMessage(string EditedMessage)
+        public async Task<bool> EditMessageAsync(string EditedMessage)
         {
-            return EncouragementMessages.EditMessage(ID,EditedMessage);
+            return await EncouragementMessages.EditMessageAsync(ID,EditedMessage);
         }
-        public static EncouragementMessage GetMessage(int ID)
+        public static async Task<EncouragementMessage> GetMessageAsync(int ID)
         {
-
-            string message="";
-            DateTime addedTime=DateTime.Now, editedTime=DateTime.Now;
 
             
 
-            if (EncouragementMessages.GetMessage(ID,ref message,ref addedTime,ref editedTime))
+            var message = await EncouragementMessages.GetMessageAsync(ID);
+            if (message.ID!=-1)
             {
-                return new EncouragementMessage() { ID = ID, message = message, addedTime = addedTime, editTime = editedTime };
+                return new EncouragementMessage() { ID = ID, message = message.Message, addedTime = message.AddedTime, editTime = message.EditedTime };
             }
             else
             {

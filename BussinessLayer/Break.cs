@@ -26,7 +26,7 @@ namespace BussinessLayer
         }
 
 
-        public static Break CreateNewBreak(int ItsSessionID)
+        public static async Task<Break> CreateNewBreakAsync(int ItsSessionID)
         {
             var Break = new Break()
             {
@@ -34,16 +34,16 @@ namespace BussinessLayer
                 SessionID = ItsSessionID
             };
 
-            Break.ID = DataLayer.Breaks.AddNewBreak(Break.SessionID, Break.StartTime);
+            Break.ID =await DataLayer.Breaks.AddNewBreakAsync(Break.SessionID, Break.StartTime);
 
             return Break;
         }
 
 
-        public void EndBreak(int BreakTime)
+        public async Task EndBreak(int BreakTime)
         {
             EndTime = DateTime.Now;
-            DataLayer.Breaks.UpdateBreakEndTime(ID, EndTime.Value,BreakTime);
+            await DataLayer.Breaks.UpdateBreakEndTimeAsync(ID, EndTime.Value,BreakTime);
         }
 
 

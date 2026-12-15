@@ -10,7 +10,7 @@ namespace DataLayer
 {
     public class Breaks
     {
-        public static int AddNewBreak(int SessionID,DateTime StartTime)
+        public static async Task<int> AddNewBreakAsync(int SessionID,DateTime StartTime)
         {
             int newID = -1;
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -26,9 +26,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        var ID = cmd.ExecuteScalar();
+                        var ID =await  cmd.ExecuteScalarAsync();
                         int.TryParse(ID.ToString(), out newID);
                     }
                     catch (Exception ex)
@@ -45,7 +45,7 @@ namespace DataLayer
             return newID;
         }
 
-        public static bool UpdateBreakEndTime(int ID, DateTime EndTime,int BreakTime)
+        public static async Task<bool> UpdateBreakEndTimeAsync(int ID, DateTime EndTime,int BreakTime)
         {
             bool isUpdated = false;
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -64,9 +64,9 @@ namespace DataLayer
 
                     try
                     {
-                        sqlConnection.Open();
+                        await sqlConnection.OpenAsync();
 
-                        isUpdated = cmd.ExecuteNonQuery() > 0;
+                        isUpdated = await cmd.ExecuteNonQueryAsync() > 0;
 
                     }
                     catch (Exception ex)

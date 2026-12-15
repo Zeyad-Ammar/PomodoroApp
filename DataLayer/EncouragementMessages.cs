@@ -9,9 +9,21 @@ using System.Threading.Tasks;
 
 namespace DataLayer
 {
+    public class MessageDTO
+    {
+        public int ID { get; set; } = -1;
+
+        public string Message { get; set; }
+
+        public DateTime AddedTime { get; set; }
+
+        public DateTime EditedTime { get; set; }
+
+    }
     public static class EncouragementMessages
     {
-        public static int AddMessage(string message)
+        
+        public static async Task<int> AddMessageAsync(string message)
         {
             int ID=-1;
 
@@ -32,8 +44,8 @@ namespace DataLayer
 
                     try
                     {
-                        connection.Open();
-                        var newID = command.ExecuteScalar();
+                        await connection.OpenAsync();
+                        var newID = await command.ExecuteScalarAsync();
 
                         int.TryParse(newID.ToString(),out ID);
                        
@@ -48,7 +60,7 @@ namespace DataLayer
             return ID;
         }
 
-        public static bool DeleteMessage(int ID)
+        public static async Task<bool> DeleteMessageAsync(int ID)
         {
             bool isDeleted = false;
 
@@ -66,8 +78,8 @@ namespace DataLayer
 
                     try
                     {
-                        connection.Open();
-                        isDeleted = command.ExecuteNonQuery() > 0;
+                        await connection.OpenAsync();
+                        isDeleted =await command.ExecuteNonQueryAsync() > 0;
 
                     }
                     catch (Exception ex)
@@ -82,7 +94,7 @@ namespace DataLayer
         }
 
 
-        public static bool EditMessage(int ID, string message)
+        public static async Task<bool> EditMessageAsync(int ID, string message)
         {
             bool isEdited = false;
 
@@ -104,8 +116,8 @@ namespace DataLayer
 
                     try
                     {
-                        connection.Open();
-                        isEdited = command.ExecuteNonQuery() > 0;
+                        await connection.OpenAsync();
+                        isEdited =await command.ExecuteNonQueryAsync() > 0;
 
                     }
                     catch (Exception ex)
@@ -119,7 +131,7 @@ namespace DataLayer
             return isEdited;
         }
 
-        public static async Task<string> GetRandomMessage(string lastDisplayedMessage)
+        public static async Task<string> GetRandomMessageAsync(string lastDisplayedMessage)
         {
             string message="";
 
@@ -158,10 +170,10 @@ namespace DataLayer
            
         }
 
-        public static bool GetMessage(int ID,ref string message,ref DateTime addedTime,ref DateTime editedTime)
+        public static async Task<MessageDTO> GetMessageAsync(int ID)
         {
            
-            bool isFound=false;
+            var DTOobj=new MessageDTO();
 
             using (SqlConnection connection = new SqlConnection(DatabaseAccess.ConnectionString))
             {
@@ -176,15 +188,15 @@ namespace DataLayer
 
                     try
                     {
-                        connection.Open();
-                        var retMessage = command.ExecuteReader();
+                        await connection.OpenAsync();
+                        var retMessage =await command.ExecuteReaderAsync();
 
                         if (retMessage.Read())
                         {
-                            isFound = true;
-                            message = retMessage.GetValue(1).ToString();
-                            addedTime = (DateTime)retMessage.GetValue(2);
-                            editedTime = (DateTime)retMessage.GetValue(3);
+                            DTOobj.ID = ID;
+                            DTOobj.Message = retMessage.GetValue(1).ToString();
+                            DTOobj.AddedTime = (DateTime)retMessage.GetValue(2);
+                            DTOobj.EditedTime = (DateTime)retMessage.GetValue(3);
 
 
                         }
@@ -200,11 +212,11 @@ namespace DataLayer
 
             }
 
-                return isFound;
+                return DTOobj;
             
 
         }
-        public static DataTable GetAllMessages()
+        public static async Task<DataTable> GetAllMessagesAsync()
         {
             
             DataTable dt=new DataTable();
@@ -221,8 +233,8 @@ namespace DataLayer
 
                     try
                     {
-                        connection.Open();
-                        var result = command.ExecuteReader();
+                        await connection.OpenAsync();
+                        var result = await command.ExecuteReaderAsync();
 
                         if (result.HasRows)
                         {

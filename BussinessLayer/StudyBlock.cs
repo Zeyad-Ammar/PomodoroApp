@@ -22,25 +22,25 @@ namespace BussinessLayer
             StartTime = DateTime.Now;
 
         }
-        public static StudyBlock CreateNewStudyBlock()
+        public static async Task<StudyBlock> CreateNewStudyBlockAsync()
         {
             var studyBlock = new StudyBlock() { StartTime=DateTime.Now};
-            studyBlock.ID= DataLayer.StudyBlocks.AddNewStudyBlock(studyBlock.StartTime);
+            studyBlock.ID= await DataLayer.StudyBlocks.AddNewStudyBlockAsync(studyBlock.StartTime);
 
             return studyBlock;
         }
 
 
-        public void EndStudyBlock()
+        public async Task EndStudyBlockAsync()
         {
-            DataLayer.StudyBlocks.UpdateStudyBlockEndTime(ID, DateTime.Now);
+            await DataLayer.StudyBlocks.UpdateStudyBlockEndTimeAsync(ID, DateTime.Now);
         }
 
      
-        public static DataTable GetAllStudyBlocks()
+        public static async Task<DataTable> GetAllStudyBlocksAsync()
         {
 
-            return  DataLayer.StudyBlocks.GetAllStudyBlocks();
+            return await DataLayer.StudyBlocks.GetAllStudyBlocksAsync();
 
         }
 

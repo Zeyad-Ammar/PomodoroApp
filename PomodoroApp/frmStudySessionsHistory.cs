@@ -132,10 +132,10 @@ namespace PomodoroApp
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
         }
-        private void Fill_DataGridView()
+        private async Task Fill_DataGridView()
         {
             _studySessions =
-                BussinessLayer.StudySession.GetAllStudySessions();
+                await BussinessLayer.StudySession.GetAllStudySessionsAsync();
 
             dgvStudySessions.DataSource = null;
             dgvStudySessions.DataSource = _studySessions;

@@ -79,9 +79,9 @@ namespace PomodoroApp
         }
 
       
-        private void Fill_DataGridView()
+        private async Task Fill_DataGridView()
         {
-            _studyBlocks = BussinessLayer.StudyBlock.GetAllStudyBlocks();
+            _studyBlocks =await BussinessLayer.StudyBlock.GetAllStudyBlocksAsync();
 
             dgvStudyBlocks.DataSource = null;
             dgvStudyBlocks.DataSource = _studyBlocks;
@@ -133,7 +133,7 @@ namespace PomodoroApp
 
             
         }
-        private void frmStudyBlocksHistory_Load(object sender, EventArgs e)
+        private async void frmStudyBlocksHistory_Load(object sender, EventArgs e)
         {
             Configure_DataGridView();
             Fill_DataGridView();

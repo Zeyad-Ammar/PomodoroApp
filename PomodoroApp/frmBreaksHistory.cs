@@ -151,7 +151,7 @@ namespace PomodoroApp
         {
             Configure_DataGridView();
 
-            await Fill_DataGridView();
+            Fill_DataGridView();
         }
 
         private void btnClose_Click(object sender, EventArgs e)

@@ -26,26 +26,26 @@ namespace BussinessLayer
         }
 
 
-        public static StudySession CreateNewSession(int StudyBlockID)
+        public static async Task<StudySession> CreateNewSessionAsync(int StudyBlockID)
         {
             var session = new StudySession()
             {
                 StartTime = DateTime.Now
             };
-            session.ID = DataLayer.StudySessions.AddNewStudySession(StudyBlockID,session.StartTime);
+            session.ID =await DataLayer.StudySessions.AddNewStudySessionAsync(StudyBlockID,session.StartTime);
 
             return session;
         }
 
-        public void EndSession(int SessionTime)
+        public async Task EndSessionAsync(int SessionTime)
         {
             EndTime = DateTime.Now;
-            DataLayer.StudySessions.UpdateEndTimeStudySession(ID, EndTime.Value ,SessionTime);
+            await DataLayer.StudySessions.UpdateEndTimeStudySessionAsync(ID, EndTime.Value ,SessionTime);
         }
 
-        public static DataTable GetAllStudySessions()
+        public static async Task<DataTable> GetAllStudySessionsAsync()
         {
-            return DataLayer.StudySessions.GetAllStudySessions();
+            return await DataLayer.StudySessions.GetAllStudySessionsAsync();
         }
 
     }

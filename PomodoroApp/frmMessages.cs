@@ -13,7 +13,7 @@ namespace PomodoroApp
 {
     public partial class frmMessages : Form
     {
-        private List<EncouragementMessage> messages;
+        private DataTable messages;
         public frmMessages()
         {
             InitializeComponent();
@@ -98,10 +98,10 @@ namespace PomodoroApp
         }
 
 
-        private void FillGrid()
+        private async Task FillGrid()
         {
 
-            messages = EncouragementMessage.GetAllMessages();
+            messages = await EncouragementMessage.GetAllMessagesAsync();
 
             dgvMessages.DataSource = messages;
 
@@ -151,7 +151,7 @@ namespace PomodoroApp
 
             if (MessageBox.Show("Are you sure to delete this message?", "Warning", MessageBoxButtons.YesNo)==DialogResult.Yes)
             {
-                EncouragementMessage.DeleteMessage(messageID);
+                EncouragementMessage.DeleteMessageAsync(messageID);
             }
 
             FillGrid();

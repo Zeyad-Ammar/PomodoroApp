@@ -143,7 +143,7 @@ namespace PomodoroApp
 
         public static int TargetFocusTime(int totalAddedTime)
         {
-            return AppSettings._sessionLength + totalAddedTime;
+            return _sessionLength + totalAddedTime;
         }
 
     }
