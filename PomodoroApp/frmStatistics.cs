@@ -104,5 +104,13 @@ namespace PomodoroApp
             frmStudySessionsHistory frmStudySessionsHistory = new frmStudySessionsHistory();
             frmStudySessionsHistory.Show();
         }
+
+        private async void btnBreaksHistory_Click(object sender, EventArgs e)
+        {
+            
+            var frmBreaksHistory= new frmBreaksHistory();
+            frmBreaksHistory.Show();
+
+        }
     }
 }

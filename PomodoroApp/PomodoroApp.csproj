@@ -129,6 +129,12 @@
     <Compile Include="frmAddEditMessage.Designer.cs">
       <DependentUpon>frmAddEditMessage.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmBreaksHistory.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmBreaksHistory.Designer.cs">
+      <DependentUpon>frmBreaksHistory.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmExtraTime.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -179,6 +185,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmAddEditMessage.resx">
       <DependentUpon>frmAddEditMessage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmBreaksHistory.resx">
+      <DependentUpon>frmBreaksHistory.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmExtraTime.resx">
       <DependentUpon>frmExtraTime.cs</DependentUpon>

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,6 +44,12 @@ namespace BussinessLayer
         {
             EndTime = DateTime.Now;
             DataLayer.Breaks.UpdateBreakEndTime(ID, EndTime.Value,BreakTime);
+        }
+
+
+        public static async Task<DataTable> GetBreaksHistoryAsync()
+        {
+            return await DataLayer.Breaks.GetAllBreaksAsync();
         }
     }
 }

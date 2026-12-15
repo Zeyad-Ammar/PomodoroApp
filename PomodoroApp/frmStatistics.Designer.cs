@@ -611,6 +611,7 @@
             this.btnBreaksHistory.TabIndex = 15;
             this.btnBreaksHistory.Text = "Breaks History";
             this.btnBreaksHistory.UseVisualStyleBackColor = false;
+            this.btnBreaksHistory.Click += new System.EventHandler(this.btnBreaksHistory_Click);
             // 
             // dtpFromDate
             // 

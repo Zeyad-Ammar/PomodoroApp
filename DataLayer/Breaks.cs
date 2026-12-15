@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -80,6 +81,44 @@ namespace DataLayer
 
 
             return isUpdated;
+        }
+
+        public static async Task<DataTable> GetAllBreaksAsync()
+        {
+            DataTable dt = new DataTable();
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var storedProcedure = @"SP_BreaksHistory";
+
+                using (SqlCommand cmd = new SqlCommand(storedProcedure, sqlConnection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+
+                    try
+                    {
+                        await sqlConnection.OpenAsync();
+
+                        var reader =await cmd.ExecuteReaderAsync();
+
+                        if (reader != null)
+                        {
+                            dt.Load(reader);
+                        }
+
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't get the Breaks cuz ", ex);
+                    }
+
+
+                }
+
+            }
+
+
+            return dt;
         }
 
     }
