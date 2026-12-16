@@ -131,29 +131,30 @@ namespace DataLayer
             return isEdited;
         }
 
-        public static async Task<string> GetRandomMessageAsync(string lastDisplayedMessage)
+        public static async Task<(int,string)> GetRandomMessageAsync(int lastDisplayedMessageID)
         {
             string message="";
-
+            int ID = -1;
             using (SqlConnection connection = new SqlConnection(DatabaseAccess.ConnectionString))
             {
-                string query = @"select top(1) EM.message from EncouragementMessages as EM where EM.message<>@lastDisplayedMessage
+                string query = @"select top(1) EM.ID, EM.message from EncouragementMessages as EM where EM.ID<>@lastDisplayedMessageID
                 order by NEWID();
                 ";
 
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
 
-                    command.Parameters.AddWithValue("@lastDisplayedMessage", lastDisplayedMessage);
+                    command.Parameters.AddWithValue("@lastDisplayedMessageID", lastDisplayedMessageID);
 
                     try
                     {
                          await connection.OpenAsync();
-                         var randomMessage=await command.ExecuteScalarAsync();
+                         var randomMessage=await command.ExecuteReaderAsync();
 
-                        if (randomMessage != null)
+                        if (randomMessage.Read())
                         {
-                            message = randomMessage.ToString();
+                            ID = int.Parse(randomMessage["ID"].ToString());
+                            message = randomMessage["message"].ToString();
                         }
 
                     }
@@ -166,7 +167,7 @@ namespace DataLayer
 
             }
 
-                return message;
+                return (ID,message);
            
         }
 

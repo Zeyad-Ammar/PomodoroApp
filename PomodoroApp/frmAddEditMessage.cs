@@ -27,29 +27,29 @@ namespace PomodoroApp
             this.Close();
         }
 
-        private async Task AddMessageAsync()
+        private void AddMessage()
         {
              EncouragementMessage.AddMessageAsync(rtbMessage.Text);
         }
 
-        private async Task EditMessageAsync()
+        private void EditMessage()
         {
              EncouragementMessage.EditMessageAsync(_message.ID, rtbMessage.Text);
         }
-        private async void btnOK_Click(object sender, EventArgs e)
+        private void btnOK_Click(object sender, EventArgs e)
         {
             if (_message != null)
             {
-                 EditMessageAsync();
+                 EditMessage();
             }
             else
             {
-                 AddMessageAsync();
+                 AddMessage();
             }
             this.Close();
         }
 
-        private async void frmAddEditMessage_Load(object sender, EventArgs e)
+        private async void frmAddEditMessage_LoadAsync(object sender, EventArgs e)
         {
             if (_messageID != -1)
             {

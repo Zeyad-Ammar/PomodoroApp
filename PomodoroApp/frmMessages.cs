@@ -23,7 +23,7 @@ namespace PomodoroApp
         
         private void Messages_Load(object sender, EventArgs e)
         {
-            FillGrid();
+            FillGridAsync();
         }
 
 
@@ -98,7 +98,7 @@ namespace PomodoroApp
         }
 
 
-        private async Task FillGrid()
+        private async void FillGridAsync()
         {
 
             messages = await EncouragementMessage.GetAllMessagesAsync();
@@ -132,7 +132,7 @@ namespace PomodoroApp
             frmAddEditMessage frmAddEditMessage = new frmAddEditMessage();
             frmAddEditMessage.ShowDialog();
 
-            FillGrid();
+            FillGridAsync();
 
         }
 
@@ -142,19 +142,19 @@ namespace PomodoroApp
             frmAddEditMessage frmAddEditMessage =new frmAddEditMessage(messageID);
             frmAddEditMessage.ShowDialog();
 
-            FillGrid();
+            FillGridAsync();
         }
 
-        private void deleteToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             int messageID = (int)dgvMessages.SelectedRows[0].Cells[0].Value;
 
             if (MessageBox.Show("Are you sure to delete this message?", "Warning", MessageBoxButtons.YesNo)==DialogResult.Yes)
             {
-                EncouragementMessage.DeleteMessageAsync(messageID);
+               await EncouragementMessage.DeleteMessageAsync(messageID);
             }
 
-            FillGrid();
+            FillGridAsync();
         }
     }
 }

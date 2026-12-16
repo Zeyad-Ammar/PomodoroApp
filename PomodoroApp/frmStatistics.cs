@@ -64,7 +64,7 @@ namespace PomodoroApp
             dtpToDate.MaxDate = DateTime.Now;
             dtpFromDate.MaxDate = dtpToDate.Value;
         }
-        private async Task UpdateUIAsync(DateTime? fromDate=null,DateTime? toDate=null)
+        private async void UpdateUIAsync(DateTime? fromDate=null,DateTime? toDate=null)
         {
 
             _statistics = await Statistics.GetStatisticsDashboardDataAsync(fromDate,toDate);
@@ -86,7 +86,7 @@ namespace PomodoroApp
             dtpFromDate.MaxDate=dtpToDate.Value;
         }
 
-        private async void btnFilter_Click(object sender, EventArgs e)
+        private void btnFilter_Click(object sender, EventArgs e)
         {
              UpdateUIAsync(dtpFromDate.Value, dtpToDate.Value);
         }
@@ -98,7 +98,7 @@ namespace PomodoroApp
             frmStudyBlocksHistory.Show();
         }
 
-        private async void frmStatistics_ShownAsync(object sender, EventArgs e)
+        private  void frmStatistics_ShownAsync(object sender, EventArgs e)
         {
              UpdateUIAsync();
         }
@@ -109,7 +109,7 @@ namespace PomodoroApp
             frmStudySessionsHistory.Show();
         }
 
-        private async void btnBreaksHistory_Click(object sender, EventArgs e)
+        private  void btnBreaksHistory_Click(object sender, EventArgs e)
         {
             
             var frmBreaksHistory= new frmBreaksHistory();

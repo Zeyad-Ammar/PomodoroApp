@@ -135,7 +135,7 @@ namespace PomodoroApp
                 .FillWeight = 125;
         }
 
-        private async Task Fill_DataGridView()
+        private async void Fill_DataGridView()
         {
             _breaks = await Break.GetBreaksHistoryAsync();
 
@@ -147,7 +147,7 @@ namespace PomodoroApp
 
             CustomizeColumns();
         }
-        private async void frmBreaksHistory_Shown(object sender, EventArgs e)
+        private void frmBreaksHistory_Shown(object sender, EventArgs e)
         {
             Configure_DataGridView();
 

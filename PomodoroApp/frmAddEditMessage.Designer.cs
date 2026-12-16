@@ -102,7 +102,7 @@
             this.Name = "frmAddEditMessage";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Add Message";
-            this.Load += new System.EventHandler(this.frmAddEditMessage_Load);
+            this.Load += new System.EventHandler(this.frmAddEditMessage_LoadAsync);
             this.ResumeLayout(false);
             this.PerformLayout();
 

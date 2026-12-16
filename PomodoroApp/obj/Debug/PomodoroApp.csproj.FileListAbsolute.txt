@@ -49,3 +49,4 @@ D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmStatistics.resour
 D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmStudyBlocksHistory.resources
 D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmStudySessionsHistory.resources
 D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.frmBreaksHistory.resources
+D:\VSProjects\PomodoroApp\PomodoroApp\obj\Debug\PomodoroApp.ctrlLists.resources

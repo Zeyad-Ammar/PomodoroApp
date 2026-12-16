@@ -79,59 +79,7 @@ namespace PomodoroApp
 
             dgvStudySessions.RowTemplate.Height = 48;
         }
-        private void CustomizeColumns()
-        {
-            dgvStudySessions.Columns["StudyingTime"].HeaderText =
-                "Studying Time";
-
-            dgvStudySessions.Columns["ActualTakenTime"].HeaderText =
-                "Actual Time";
-
-            dgvStudySessions.Columns["WastedPausedTime"].HeaderText =
-                "Paused Time";
-
-            dgvStudySessions.Columns["StartTime"].HeaderText =
-                "Started At";
-
-            dgvStudySessions.Columns["EndTime"].HeaderText =
-                "Ended At";
-
-            dgvStudySessions.Columns["StudyBlockSessionNumber"].HeaderText =
-                "#";
-
-            // Formatting
-            dgvStudySessions.Columns["StudyingTime"].DefaultCellStyle.Format =
-                "N0 'min'";
-
-            dgvStudySessions.Columns["ActualTakenTime"].DefaultCellStyle.Format =
-                "N0 'min'";
-
-            dgvStudySessions.Columns["WastedPausedTime"].DefaultCellStyle.Format =
-                "N0 'min'";
-
-            dgvStudySessions.Columns["StartTime"].DefaultCellStyle.Format =
-                "dd MMM yyyy, hh:mm tt";
-
-            dgvStudySessions.Columns["EndTime"].DefaultCellStyle.Format =
-                "dd MMM yyyy, hh:mm tt";
-
-            // Alignment
-            dgvStudySessions.Columns["StudyBlockSessionNumber"]
-                .DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            dgvStudySessions.Columns["StudyingTime"]
-                .DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            dgvStudySessions.Columns["ActualTakenTime"]
-                .DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-
-            dgvStudySessions.Columns["WastedPausedTime"]
-                .DefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleCenter;
-        }
+ 
         private async Task Fill_DataGridView()
         {
             _studySessions =
@@ -222,6 +170,7 @@ namespace PomodoroApp
         private  void frmStudySessionsHistory_Shown(object sender, EventArgs e)
         {
             Configure_DataGridView();
+          
             Fill_DataGridView();
         }
     }

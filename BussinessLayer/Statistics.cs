@@ -38,9 +38,7 @@ namespace BussinessLayer
 
         public static async Task<Statistics> GetStatisticsDashboardDataAsync(DateTime? fromDate = null, DateTime? toDate = null)
         {
-
-            
-            
+ 
                var StatisticsDTO= await DataLayer.Statistics.GetStatisticsDashboardAsync(fromDate, toDate);
 
 
@@ -68,10 +66,6 @@ namespace BussinessLayer
                     minSessionsInStudyBlock = StatisticsDTO.minSessionsPerStudyBlock
 
                 };
-
-            
-
-
 
 
         }

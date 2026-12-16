@@ -27,7 +27,7 @@ namespace PomodoroApp
         private int _timeInSec = 0;
         private int _addedTimeInMins = 0;
 
-        private string _lastDisplayedMessage="";
+        private (int ID,string message) _lastRandomMessage=(-1,"");
         
         private AudioFileReader alarmSound;
         private WasapiOut outputDevice;
@@ -56,10 +56,10 @@ namespace PomodoroApp
 
             AppSettings.LoadTimeSettings();
             AppSettings.LoadSpeakersSettings();
-
-            _currentStudyBlock = await BussinessLayer.StudyBlock.CreateNewStudyBlockAsync();
-
             UpdateTargetTimeLabel();
+
+            _currentStudyBlock = await StudyBlock.CreateNewStudyBlockAsync();
+
 
            
         }
@@ -77,11 +77,11 @@ namespace PomodoroApp
 
             if (_isFocusSession)
             {
-                _currentStudySession=await BussinessLayer.StudySession.CreateNewSessionAsync(_currentStudyBlock.ID);
+                _currentStudySession=await StudySession.CreateNewSessionAsync(_currentStudyBlock.ID);
             }
             else
             {
-                _currentBreak=await BussinessLayer.Break.CreateNewBreakAsync(_currentStudySession.ID);
+                _currentBreak=await Break.CreateNewBreakAsync(_currentStudySession.ID);
             }
            
 
@@ -182,7 +182,7 @@ namespace PomodoroApp
 
 
         }
-        private async Task EndBreakAsync()
+        private async void EndBreakAsync()
         {
 
             _isFocusSession = true;
@@ -197,8 +197,8 @@ namespace PomodoroApp
             btnStart.Text = "Start Focus";
             MainMenu.Enabled = true;
 
-            lbMessage.Text = await EncouragementMessage.GetRandomMessageAsync(_lastDisplayedMessage);
-
+            _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
+            lbMessage.Text = _lastRandomMessage.message;
         }
 
         private void SetNewTimeSettings(object obj,frmSettings.settingsArg args)
@@ -236,17 +236,12 @@ namespace PomodoroApp
 
             if (_isFocusSession && timeInMin == AppSettings.TargetFocusTime(_addedTimeInMins))
             {
-
                 EndFocusSession();
-
             }
             else if (!_isFocusSession && timeInMin == AppSettings.TargetBreakTime(_sessionNumber - 1, _addedTimeInMins))
             {
-                   var task= EndBreakAsync();
+                EndBreakAsync();
             }
-
-
-
 
         }
 
@@ -297,19 +292,19 @@ namespace PomodoroApp
         }
 
        
-        private async void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        private void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            await _currentStudyBlock.EndStudyBlockAsync();
+            _currentStudyBlock.EndStudyBlockAsync();
 
             int timeInMin = _timeInSec / 60;
             if (_currentBreak != null && _currentBreak.EndTime == null)
             {
-              await  _currentBreak.EndBreak(timeInMin);
+                _currentBreak.EndBreak(timeInMin);
             }
             else if (_currentStudySession != null && _currentStudySession.EndTime == null)
             {
-               await _currentStudySession.EndSessionAsync(timeInMin);
+                _currentStudySession.EndSessionAsync(timeInMin);
             }
         }
 
@@ -321,7 +316,8 @@ namespace PomodoroApp
 
         private async void mainScreen_Shown(object sender, EventArgs e)
         {
-            lbMessage.Text = await EncouragementMessage.GetRandomMessageAsync(_lastDisplayedMessage);
+            _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
+            lbMessage.Text = _lastRandomMessage.message;
         }
     }
 }

@@ -40,10 +40,10 @@ namespace BussinessLayer
         }
 
 
-        public async Task EndBreak(int BreakTime)
+        public async void EndBreak(int BreakTime)
         {
             EndTime = DateTime.Now;
-            await DataLayer.Breaks.UpdateBreakEndTimeAsync(ID, EndTime.Value,BreakTime);
+            DataLayer.Breaks.UpdateBreakEndTimeAsync(ID, EndTime.Value,BreakTime);
         }
 
 

@@ -23,7 +23,7 @@ namespace BussinessLayer
        
         public static async Task<DataTable> GetAllMessagesAsync()
         {
-            var ret= new List<EncouragementMessage>();
+           
             return await EncouragementMessages.GetAllMessagesAsync();
 
         }
@@ -37,9 +37,9 @@ namespace BussinessLayer
         }
 
         
-        public static async Task<string> GetRandomMessageAsync(string lastDisplayedMessage)
+        public static async Task<(int,string)> GetRandomMessageAsync(int lastDisplayedMessageID=-1)
         {
-            return  await EncouragementMessages.GetRandomMessageAsync(lastDisplayedMessage);
+            return  await EncouragementMessages.GetRandomMessageAsync(lastDisplayedMessageID);
         }
         public static async Task<bool> EditMessageAsync(int ID,string EditedMessage)
         {

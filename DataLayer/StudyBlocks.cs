@@ -26,7 +26,7 @@ namespace DataLayer
                     {
                         await sqlConnection.OpenAsync();
 
-                        var ID=cmd.ExecuteScalarAsync();
+                        var ID= await cmd.ExecuteScalarAsync();
                         int.TryParse(ID.ToString(),out newID);
                     }
                     catch (Exception ex) {

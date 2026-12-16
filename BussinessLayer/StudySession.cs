@@ -37,10 +37,10 @@ namespace BussinessLayer
             return session;
         }
 
-        public async Task EndSessionAsync(int SessionTime)
+        public async void EndSessionAsync(int SessionTime)
         {
             EndTime = DateTime.Now;
-            await DataLayer.StudySessions.UpdateEndTimeStudySessionAsync(ID, EndTime.Value ,SessionTime);
+            DataLayer.StudySessions.UpdateEndTimeStudySessionAsync(ID, EndTime.Value ,SessionTime);
         }
 
         public static async Task<DataTable> GetAllStudySessionsAsync()
