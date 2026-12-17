@@ -50,19 +50,19 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>FxqqM0SkuJNl0419fr27/TnX8QwS0+FdcHF+nb1RIr4=</dsig:DigestValue>
+        <dsig:DigestValue>7sCQouFKsJi6fmL6cyZcF66vynI55+KCeKlmrcLFvuY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DataLayer.dll" size="38912">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DataLayer.dll" size="39424">
       <assemblyIdentity name="DataLayer" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>YbrgcycZ2KD+5Lbm4vifNp3y/1NQ21TeeLLvJs7p3bY=</dsig:DigestValue>
+        <dsig:DigestValue>fFYZDvnj9iFpKEvkg7OvyekiQF8GA0f9lyYfy06qf2c=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -163,14 +163,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2480552">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2483112">
       <assemblyIdentity name="PomodoroApp" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>mhsUtdTmg6FVDUCabak/liquw24GuZFy+i2v8czBVco=</dsig:DigestValue>
+        <dsig:DigestValue>/ZqXu+ZopYqmwvzyG2QwZMdyAKS3ZOGBrT22sROoN3U=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

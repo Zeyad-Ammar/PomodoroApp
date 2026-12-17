@@ -12,25 +12,64 @@ namespace PomodoroApp
 {
     public partial class ctrlLists : UserControl
     {
-       
-
-        private DataTable _DataTableSource;
-        private string _ListTitle;
-
-        public DataGridView DataGridView { get; }
+        public DataGridView DataGridView { get { return dgvList; } }
 
         public Action CloseButtonFunction;
-        public ctrlLists(DataTable listData,string listTitle)
+
+        private int _pageNumber = 1;
+        private int _rowsInPage {  get; set; }
+
+        private int _totalPagesNumber;
+
+        private Func<int, int, Task<DataTable>> LoadPageData;
+
+        private Func<Task<int>> TotalRowsCount;
+        public ctrlLists()
         {
             InitializeComponent();
-            _DataTableSource = listData;
-            _ListTitle = listTitle;
-            DataGridView = dgvList;
+           
         }
 
+        public async Task SetCtrlInfo(string ListTitle,Func<int,int,Task<DataTable>> getPageDataMethod,Func<Task<int>> getTotalRowsOfTableMethod,int rowsInPage)
+        {
+            LoadPageData= getPageDataMethod;
+            TotalRowsCount= getTotalRowsOfTableMethod;
+            _rowsInPage = rowsInPage;
+            lbTitle.Text= ListTitle; 
+
+            var totalRowsInTable = await getTotalRowsOfTableMethod?.Invoke();
+
+            var pagesNumber = totalRowsInTable / _rowsInPage + (totalRowsInTable%_rowsInPage!=0? 1:0);
+
+            lbTotalPages.Text = $"Of {pagesNumber} Pages";
+
+            GetPage(1);
+
+
+        }
         private void btnClose_Click(object sender, EventArgs e)
         {
             CloseButtonFunction?.Invoke();
+        }
+
+        private async void GetPage(int pageNumber)
+        {
+            dgvList.DataSource=await LoadPageData?.Invoke(pageNumber, _rowsInPage);
+
+            btnNext.Enabled = pageNumber != _totalPagesNumber;
+            btnPrevious.Enabled = pageNumber != 1;
+
+            lbPage.Text = $"Page {pageNumber}";
+
+        }
+        private void btnNext_Click(object sender, EventArgs e)
+        {
+            GetPage(++_pageNumber);
+        }
+
+        private void btnPrevious_Click(object sender, EventArgs e)
+        {
+            GetPage(--_pageNumber);
         }
     }
 }

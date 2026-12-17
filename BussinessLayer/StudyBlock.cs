@@ -37,10 +37,10 @@ namespace BussinessLayer
         }
 
      
-        public static async Task<DataTable> GetAllStudyBlocksAsync()
+        public static async Task<DataTable> GetAllStudyBlocksAsync(int pageNumber=1,int rowsInPage=15)
         {
 
-            return await DataLayer.StudyBlocks.GetAllStudyBlocksAsync();
+            return await DataLayer.StudyBlocks.GetAllStudyBlocksAsync(pageNumber,rowsInPage);
 
         }
 

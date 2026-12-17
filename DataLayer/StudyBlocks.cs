@@ -78,7 +78,7 @@ namespace DataLayer
         }
 
 
-        public static async Task<DataTable> GetAllStudyBlocksAsync()
+        public static async Task<DataTable> GetAllStudyBlocksAsync(int pageNumber,int rowsInPage)
         {
             DataTable dt = new DataTable();
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -88,7 +88,9 @@ namespace DataLayer
                 using (SqlCommand cmd = new SqlCommand(storedProcedure, sqlConnection))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-                   
+
+                    cmd.Parameters.AddWithValue("@PageNumber", pageNumber);
+                    cmd.Parameters.AddWithValue("@NumberOfRows", rowsInPage);
 
                     try
                     {

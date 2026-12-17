@@ -31,6 +31,10 @@
             this.lbTitle = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
             this.dgvList = new System.Windows.Forms.DataGridView();
+            this.btnNext = new System.Windows.Forms.Button();
+            this.btnPrevious = new System.Windows.Forms.Button();
+            this.lbPage = new System.Windows.Forms.Label();
+            this.lbTotalPages = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvList)).BeginInit();
             this.SuspendLayout();
             // 
@@ -74,10 +78,65 @@
             this.dgvList.Size = new System.Drawing.Size(1128, 423);
             this.dgvList.TabIndex = 3;
             // 
+            // btnNext
+            // 
+            this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnNext.BackColor = System.Drawing.Color.LimeGreen;
+            this.btnNext.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Lime;
+            this.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNext.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNext.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnNext.Location = new System.Drawing.Point(669, 527);
+            this.btnNext.Name = "btnNext";
+            this.btnNext.Size = new System.Drawing.Size(168, 60);
+            this.btnNext.TabIndex = 6;
+            this.btnNext.Text = "Next";
+            this.btnNext.UseVisualStyleBackColor = false;
+            this.btnNext.Click += new System.EventHandler(this.btnNext_Click);
+            // 
+            // btnPrevious
+            // 
+            this.btnPrevious.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPrevious.BackColor = System.Drawing.Color.DimGray;
+            this.btnPrevious.FlatAppearance.MouseOverBackColor = System.Drawing.Color.LightGray;
+            this.btnPrevious.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnPrevious.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPrevious.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnPrevious.Location = new System.Drawing.Point(199, 527);
+            this.btnPrevious.Name = "btnPrevious";
+            this.btnPrevious.Size = new System.Drawing.Size(168, 60);
+            this.btnPrevious.TabIndex = 7;
+            this.btnPrevious.Text = "Previous";
+            this.btnPrevious.UseVisualStyleBackColor = false;
+            this.btnPrevious.Click += new System.EventHandler(this.btnPrevious_Click);
+            // 
+            // lbPage
+            // 
+            this.lbPage.AutoSize = true;
+            this.lbPage.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbPage.Location = new System.Drawing.Point(386, 541);
+            this.lbPage.Name = "lbPage";
+            this.lbPage.Size = new System.Drawing.Size(99, 33);
+            this.lbPage.TabIndex = 8;
+            this.lbPage.Text = "Page ??";
+            // 
+            // lbTotalPages
+            // 
+            this.lbTotalPages.AutoSize = true;
+            this.lbTotalPages.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbTotalPages.Location = new System.Drawing.Point(504, 541);
+            this.lbTotalPages.Name = "lbTotalPages";
+            this.lbTotalPages.Size = new System.Drawing.Size(146, 33);
+            this.lbTotalPages.TabIndex = 9;
+            this.lbTotalPages.Text = "Of ?? Pages";
+            // 
             // ctrlLists
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
+            this.Controls.Add(this.lbTotalPages);
+            this.Controls.Add(this.lbPage);
+            this.Controls.Add(this.btnPrevious);
+            this.Controls.Add(this.btnNext);
             this.Controls.Add(this.lbTitle);
             this.Controls.Add(this.btnClose);
             this.Controls.Add(this.dgvList);
@@ -85,6 +144,7 @@
             this.Size = new System.Drawing.Size(1132, 593);
             ((System.ComponentModel.ISupportInitialize)(this.dgvList)).EndInit();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
@@ -93,5 +153,9 @@
         private System.Windows.Forms.Label lbTitle;
         private System.Windows.Forms.Button btnClose;
         private System.Windows.Forms.DataGridView dgvList;
+        private System.Windows.Forms.Button btnNext;
+        private System.Windows.Forms.Button btnPrevious;
+        private System.Windows.Forms.Label lbPage;
+        private System.Windows.Forms.Label lbTotalPages;
     }
 }
