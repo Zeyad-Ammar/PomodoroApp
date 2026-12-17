@@ -80,7 +80,7 @@
             // 
             // btnNext
             // 
-            this.btnNext.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnNext.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.btnNext.BackColor = System.Drawing.Color.LimeGreen;
             this.btnNext.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Lime;
             this.btnNext.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
@@ -88,7 +88,7 @@
             this.btnNext.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnNext.Location = new System.Drawing.Point(669, 527);
             this.btnNext.Name = "btnNext";
-            this.btnNext.Size = new System.Drawing.Size(168, 60);
+            this.btnNext.Size = new System.Drawing.Size(196, 60);
             this.btnNext.TabIndex = 6;
             this.btnNext.Text = "Next";
             this.btnNext.UseVisualStyleBackColor = false;
@@ -96,15 +96,15 @@
             // 
             // btnPrevious
             // 
-            this.btnPrevious.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPrevious.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.btnPrevious.BackColor = System.Drawing.Color.DimGray;
             this.btnPrevious.FlatAppearance.MouseOverBackColor = System.Drawing.Color.LightGray;
             this.btnPrevious.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrevious.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnPrevious.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnPrevious.Location = new System.Drawing.Point(199, 527);
+            this.btnPrevious.Location = new System.Drawing.Point(166, 527);
             this.btnPrevious.Name = "btnPrevious";
-            this.btnPrevious.Size = new System.Drawing.Size(168, 60);
+            this.btnPrevious.Size = new System.Drawing.Size(196, 60);
             this.btnPrevious.TabIndex = 7;
             this.btnPrevious.Text = "Previous";
             this.btnPrevious.UseVisualStyleBackColor = false;
@@ -112,9 +112,10 @@
             // 
             // lbPage
             // 
+            this.lbPage.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.lbPage.AutoSize = true;
             this.lbPage.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbPage.Location = new System.Drawing.Point(386, 541);
+            this.lbPage.Location = new System.Drawing.Point(392, 541);
             this.lbPage.Name = "lbPage";
             this.lbPage.Size = new System.Drawing.Size(99, 33);
             this.lbPage.TabIndex = 8;
@@ -122,9 +123,10 @@
             // 
             // lbTotalPages
             // 
+            this.lbTotalPages.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.lbTotalPages.AutoSize = true;
             this.lbTotalPages.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbTotalPages.Location = new System.Drawing.Point(504, 541);
+            this.lbTotalPages.Location = new System.Drawing.Point(496, 541);
             this.lbTotalPages.Name = "lbTotalPages";
             this.lbTotalPages.Size = new System.Drawing.Size(146, 33);
             this.lbTotalPages.TabIndex = 9;

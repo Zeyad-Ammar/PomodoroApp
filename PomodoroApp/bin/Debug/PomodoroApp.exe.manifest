@@ -43,26 +43,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BussinessLayer.dll" size="27136">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="BussinessLayer.dll" size="27648">
       <assemblyIdentity name="BussinessLayer" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>7sCQouFKsJi6fmL6cyZcF66vynI55+KCeKlmrcLFvuY=</dsig:DigestValue>
+        <dsig:DigestValue>HIQsU6qqXUl2usBpOebdCA1QZcT6A179N3YQFgZrefM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DataLayer.dll" size="39424">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="DataLayer.dll" size="40448">
       <assemblyIdentity name="DataLayer" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>fFYZDvnj9iFpKEvkg7OvyekiQF8GA0f9lyYfy06qf2c=</dsig:DigestValue>
+        <dsig:DigestValue>sdJ+XpRt0Fpu3qcnP7RjDWhjr+SXBi45iKf5zJKOvUs=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -170,7 +170,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>/ZqXu+ZopYqmwvzyG2QwZMdyAKS3ZOGBrT22sROoN3U=</dsig:DigestValue>
+        <dsig:DigestValue>AWe/5/MXMEwKWv5VnaAApmTPoJrG/dGhKNdxAyNo6aw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

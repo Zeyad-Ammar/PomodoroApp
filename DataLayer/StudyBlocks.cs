@@ -116,5 +116,39 @@ namespace DataLayer
 
             return dt;
         }
+
+
+        public static async Task<int> CountRowsInStudyBlocksTable()
+        {
+            int count = -1;
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var query = @"select count(*) from StudyBlocks";
+
+                using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                {
+                    
+
+                    try
+                    {
+                        await sqlConnection.OpenAsync();
+
+                        var ret = await cmd.ExecuteScalarAsync();
+                        int.TryParse(ret.ToString(), out count);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't count rows of study block table cuz " + ex.Message);
+                    }
+
+
+                }
+
+            }
+
+
+            return count;
+        }
+
     }
 }

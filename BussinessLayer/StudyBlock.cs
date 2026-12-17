@@ -44,5 +44,10 @@ namespace BussinessLayer
 
         }
 
+        public static async Task<int> CountTotalStudyBlocks()
+        {
+            return await DataLayer.StudyBlocks.CountRowsInStudyBlocksTable();
+        }
+
     }
 }

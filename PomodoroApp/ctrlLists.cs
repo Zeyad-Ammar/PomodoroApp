@@ -14,7 +14,7 @@ namespace PomodoroApp
     {
         public DataGridView DataGridView { get { return dgvList; } }
 
-        public Action CloseButtonFunction;
+        private Action CloseButtonFunction;
 
         private int _pageNumber = 1;
         private int _rowsInPage {  get; set; }
@@ -30,10 +30,11 @@ namespace PomodoroApp
            
         }
 
-        public async Task SetCtrlInfo(string ListTitle,Func<int,int,Task<DataTable>> getPageDataMethod,Func<Task<int>> getTotalRowsOfTableMethod,int rowsInPage)
+        public async Task SetCtrlInfo(string ListTitle,Func<int,int,Task<DataTable>> getPageDataMethod,Func<Task<int>> getTotalRowsOfTableMethod,Action onCloseButtonClick,int rowsInPage)
         {
             LoadPageData= getPageDataMethod;
             TotalRowsCount= getTotalRowsOfTableMethod;
+            CloseButtonFunction = onCloseButtonClick;
             _rowsInPage = rowsInPage;
             lbTitle.Text= ListTitle; 
 
@@ -41,9 +42,11 @@ namespace PomodoroApp
 
             var pagesNumber = totalRowsInTable / _rowsInPage + (totalRowsInTable%_rowsInPage!=0? 1:0);
 
+            _totalPagesNumber = pagesNumber;
+
             lbTotalPages.Text = $"Of {pagesNumber} Pages";
 
-            GetPage(1);
+            await GetPage(1);
 
 
         }
@@ -52,7 +55,7 @@ namespace PomodoroApp
             CloseButtonFunction?.Invoke();
         }
 
-        private async void GetPage(int pageNumber)
+        private async Task GetPage(int pageNumber)
         {
             dgvList.DataSource=await LoadPageData?.Invoke(pageNumber, _rowsInPage);
 
