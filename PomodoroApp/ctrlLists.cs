@@ -17,7 +17,7 @@ namespace PomodoroApp
         private Action CloseButtonFunction;
 
         private int _pageNumber = 1;
-        private int _rowsInPage {  get; set; }
+        public int RowsInPage { get; set; } = 1;
 
         private int _totalPagesNumber;
 
@@ -35,12 +35,12 @@ namespace PomodoroApp
             LoadPageData= getPageDataMethod;
             TotalRowsCount= getTotalRowsOfTableMethod;
             CloseButtonFunction = onCloseButtonClick;
-            _rowsInPage = rowsInPage;
+            RowsInPage = rowsInPage;
             lbTitle.Text= ListTitle; 
 
             var totalRowsInTable = await getTotalRowsOfTableMethod?.Invoke();
 
-            var pagesNumber = totalRowsInTable / _rowsInPage + (totalRowsInTable%_rowsInPage!=0? 1:0);
+            var pagesNumber = totalRowsInTable / RowsInPage + (totalRowsInTable%RowsInPage!=0? 1:0);
 
             _totalPagesNumber = pagesNumber;
 
@@ -57,7 +57,7 @@ namespace PomodoroApp
 
         private async Task GetPage(int pageNumber)
         {
-            dgvList.DataSource=await LoadPageData?.Invoke(pageNumber, _rowsInPage);
+            dgvList.DataSource=await LoadPageData?.Invoke(pageNumber, RowsInPage);
 
             btnNext.Enabled = pageNumber != _totalPagesNumber;
             btnPrevious.Enabled = pageNumber != 1;

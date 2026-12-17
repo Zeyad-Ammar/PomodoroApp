@@ -23,7 +23,7 @@ namespace PomodoroApp
 
         private bool _isFocusSession = true;
         private string _soundsPath ;
-        private int _sessionNumber = 1;
+        private int _nextStartsessionNumber = 1;
         private int _timeInSec = 0;
         private int _addedTimeInMins = 0;
 
@@ -81,7 +81,8 @@ namespace PomodoroApp
             }
             else
             {
-                _currentBreak=await Break.CreateNewBreakAsync(_currentStudySession.ID);
+                _currentBreak=await Break.CreateNewBreakAsync(_currentStudySession.ID,
+                    AppSettings.IsLongBreak(_nextStartsessionNumber-1)? Break.enBreakType.LONG:Break.enBreakType.SHORT);
             }
            
 
@@ -138,11 +139,11 @@ namespace PomodoroApp
             _isFocusSession = true;
             StopAlarm();
             timer1.Start();
-            _sessionNumber--;
+            _nextStartsessionNumber--;
             btnPause.Enabled = true;
             btnStart.Enabled = false;
             UpdateTargetTimeLabel();
-            lbSessionsCounter.Text = " Session " + _sessionNumber.ToString();
+            lbSessionsCounter.Text = " Session " + _nextStartsessionNumber.ToString();
             btnStart.Text = "Start Focus";
             MainMenu.Enabled=false;
             
@@ -157,7 +158,7 @@ namespace PomodoroApp
             }
             else
             {
-                lbTargetTime.Text = $"Break Time ({AppSettings.TargetBreakTime(_sessionNumber-1,_addedTimeInMins)})";
+                lbTargetTime.Text = $"Break Time ({AppSettings.TargetBreakTime(_nextStartsessionNumber-1,_addedTimeInMins)})";
 
             }
         }
@@ -172,10 +173,10 @@ namespace PomodoroApp
             btnPause.Enabled = false;
             btnStart.Enabled = true;
             _currentStudySession.EndSessionAsync(AppSettings.TargetFocusTime(_addedTimeInMins));
-            _sessionNumber++;
+            _nextStartsessionNumber++;
             MainMenu.Enabled = true;
 
-            lbSessionsCounter.Text = (AppSettings.IsLongBreak(_sessionNumber-1)? "Long":"Short") +" Break";
+            lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber-1)? "Long":"Short") +" Break";
             UpdateTargetTimeLabel();
             
             btnStart.Text = "Start Break";
@@ -188,11 +189,11 @@ namespace PomodoroApp
             _isFocusSession = true;
             PlayAlarm();
             timer1.Stop();
-            _currentBreak.EndBreak(AppSettings.TargetBreakTime(_sessionNumber - 1, _addedTimeInMins));
+            _currentBreak.EndBreak(AppSettings.TargetBreakTime(_nextStartsessionNumber - 1, _addedTimeInMins));
             _addedTimeInMins = 0;
             btnPause.Enabled = false;
             btnStart.Enabled = true;
-            lbSessionsCounter.Text = " Session " + _sessionNumber.ToString();
+            lbSessionsCounter.Text = " Session " + _nextStartsessionNumber.ToString();
             UpdateTargetTimeLabel();
             btnStart.Text = "Start Focus";
             MainMenu.Enabled = true;
@@ -217,7 +218,10 @@ namespace PomodoroApp
             
             UpdateTargetTimeLabel();
 
-
+            if (!_isFocusSession)
+            {
+                lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber - 1) ? "Long" : "Short") + " Break";
+            }
         }
 
        
@@ -238,7 +242,7 @@ namespace PomodoroApp
             {
                 EndFocusSession();
             }
-            else if (!_isFocusSession && timeInMin == AppSettings.TargetBreakTime(_sessionNumber - 1, _addedTimeInMins))
+            else if (!_isFocusSession && timeInMin == AppSettings.TargetBreakTime(_nextStartsessionNumber - 1, _addedTimeInMins))
             {
                 EndBreakAsync();
             }

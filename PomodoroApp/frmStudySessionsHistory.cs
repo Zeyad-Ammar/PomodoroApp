@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BussinessLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -24,148 +25,150 @@ namespace PomodoroApp
         }
         private void Configure_DataGridView()
         {
-            dgvStudySessions.AutoGenerateColumns = true;
-            dgvStudySessions.ReadOnly = true;
-            dgvStudySessions.AllowUserToAddRows = false;
-            dgvStudySessions.AllowUserToDeleteRows = false;
-            dgvStudySessions.AllowUserToResizeRows = false;
-            dgvStudySessions.MultiSelect = false;
-            dgvStudySessions.SelectionMode =
+            ctrlList.DataGridView.AutoGenerateColumns = true;
+            ctrlList.DataGridView.ReadOnly = true;
+            ctrlList.DataGridView.AllowUserToAddRows = false;
+            ctrlList.DataGridView.AllowUserToDeleteRows = false;
+            ctrlList.DataGridView.AllowUserToResizeRows = false;
+            ctrlList.DataGridView.MultiSelect = false;
+            ctrlList.DataGridView.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
-            dgvStudySessions.RowHeadersVisible = false;
-            dgvStudySessions.BorderStyle = BorderStyle.None;
-            dgvStudySessions.CellBorderStyle =
+            ctrlList.DataGridView.RowHeadersVisible = false;
+            ctrlList.DataGridView.BorderStyle = BorderStyle.None;
+            ctrlList.DataGridView.CellBorderStyle =
                 DataGridViewCellBorderStyle.SingleHorizontal;
 
-            dgvStudySessions.GridColor =
+            ctrlList.DataGridView.GridColor =
                 Color.FromArgb(235, 238, 242);
 
-            dgvStudySessions.BackgroundColor = Color.White;
-            dgvStudySessions.EnableHeadersVisualStyles = false;
+            ctrlList.DataGridView.BackgroundColor = Color.White;
+            ctrlList.DataGridView.EnableHeadersVisualStyles = false;
 
             // Header
-            dgvStudySessions.ColumnHeadersDefaultCellStyle.BackColor =
+            ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.BackColor =
                 Color.FromArgb(30, 41, 59);
 
-            dgvStudySessions.ColumnHeadersDefaultCellStyle.ForeColor =
+            ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.ForeColor =
                 Color.White;
 
-            dgvStudySessions.ColumnHeadersDefaultCellStyle.Font =
+            ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Segoe UI", 14, FontStyle.Bold);
 
-            dgvStudySessions.ColumnHeadersHeight = 45;
-            dgvStudySessions.ColumnHeadersHeightSizeMode =
+            ctrlList.DataGridView.ColumnHeadersHeight = 45;
+            ctrlList.DataGridView.ColumnHeadersHeightSizeMode =
                 DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
 
             // Rows
-            dgvStudySessions.DefaultCellStyle.Font =
+            ctrlList.DataGridView.DefaultCellStyle.Font =
                 new Font("Segoe UI", 11, FontStyle.Bold);
 
-            dgvStudySessions.DefaultCellStyle.ForeColor =
+            ctrlList.DataGridView.DefaultCellStyle.ForeColor =
                 Color.FromArgb(51, 65, 85);
 
-            dgvStudySessions.DefaultCellStyle.BackColor =
+            ctrlList.DataGridView.DefaultCellStyle.BackColor =
                 Color.White;
 
-            dgvStudySessions.DefaultCellStyle.SelectionBackColor =
+            ctrlList.DataGridView.DefaultCellStyle.SelectionBackColor =
                 Color.FromArgb(219, 234, 254);
 
-            dgvStudySessions.DefaultCellStyle.SelectionForeColor =
+            ctrlList.DataGridView.DefaultCellStyle.SelectionForeColor =
                 Color.FromArgb(30, 41, 59);
 
-            dgvStudySessions.AlternatingRowsDefaultCellStyle.BackColor =
+            ctrlList.DataGridView.AlternatingRowsDefaultCellStyle.BackColor =
                 Color.FromArgb(248, 250, 252);
 
-            dgvStudySessions.RowTemplate.Height = 48;
+            ctrlList.DataGridView.RowTemplate.Height = 43;
+
+
+
         }
- 
+
         private async Task Fill_DataGridView()
         {
-            _studySessions =
-                await BussinessLayer.StudySession.GetAllStudySessionsAsync();
 
-            dgvStudySessions.DataSource = null;
-            dgvStudySessions.DataSource = _studySessions;
+            await ctrlList.SetCtrlInfo("Study Sessions History", StudySession.GetAllStudySessionsAsync,StudySession.CountTotalStudySessions, this.Close, 14);
 
-            if (dgvStudySessions.Columns.Count == 0)
+            if (ctrlList.DataGridView.Columns.Count == 0)
                 return;
 
+           
+            
             // Column headers
-            dgvStudySessions.Columns["StudyBlockSessionNumber"].HeaderText =
+            ctrlList.DataGridView.Columns["StudyBlockSessionNumber"].HeaderText =
                 "Session #";
 
-            dgvStudySessions.Columns["StudyingTime"].HeaderText =
+            ctrlList.DataGridView.Columns["StudyingTime"].HeaderText =
                 "Studying Time";
 
-            dgvStudySessions.Columns["ActualTakenTime"].HeaderText =
-                "Actual Time";
+            ctrlList.DataGridView.Columns["ActualTakenTime"].HeaderText =
+                "Total Time";
 
-            dgvStudySessions.Columns["WastedPausedTime"].HeaderText =
+            ctrlList.DataGridView.Columns["WastedPausedTime"].HeaderText =
                 "Paused Time";
 
-            dgvStudySessions.Columns["StartTime"].HeaderText =
+            ctrlList.DataGridView.Columns["StartTime"].HeaderText =
                 "Start Time";
 
-            dgvStudySessions.Columns["EndTime"].HeaderText =
+            ctrlList.DataGridView.Columns["EndTime"].HeaderText =
                 "End Time";
 
 
             // Date formatting
-            dgvStudySessions.Columns["StartTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["StartTime"].DefaultCellStyle.Format =
                 "MMM dd, yyyy  hh:mm tt";
 
-            dgvStudySessions.Columns["EndTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["EndTime"].DefaultCellStyle.Format =
                 "MMM dd, yyyy  hh:mm tt";
 
 
             // Duration formatting
-            dgvStudySessions.Columns["StudyingTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["StudyingTime"].DefaultCellStyle.Format =
                 "N0 'min'";
 
-            dgvStudySessions.Columns["ActualTakenTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["ActualTakenTime"].DefaultCellStyle.Format =
                 "N0 'min'";
 
-            dgvStudySessions.Columns["WastedPausedTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["WastedPausedTime"].DefaultCellStyle.Format =
                 "N0 'min'";
 
 
             // Alignment
-            dgvStudySessions.Columns["StudyBlockSessionNumber"]
+            ctrlList.DataGridView.Columns["StudyBlockSessionNumber"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            dgvStudySessions.Columns["StudyingTime"]
+            ctrlList.DataGridView.Columns["StudyingTime"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            dgvStudySessions.Columns["ActualTakenTime"]
+            ctrlList.DataGridView.Columns["ActualTakenTime"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            dgvStudySessions.Columns["WastedPausedTime"]
+            ctrlList.DataGridView.Columns["WastedPausedTime"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            dgvStudySessions.Columns["StartTime"]
+            ctrlList.DataGridView.Columns["StartTime"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleLeft;
 
-            dgvStudySessions.Columns["EndTime"]
+            ctrlList.DataGridView.Columns["EndTime"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleLeft;
 
 
             // Widths
-            dgvStudySessions.AutoSizeColumnsMode =
+            ctrlList.DataGridView.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
-            dgvStudySessions.Columns["StudyBlockSessionNumber"].FillWeight = 65;
-            dgvStudySessions.Columns["StudyingTime"].FillWeight = 85;
-            dgvStudySessions.Columns["ActualTakenTime"].FillWeight = 85;
-            dgvStudySessions.Columns["WastedPausedTime"].FillWeight = 85;
-            dgvStudySessions.Columns["StartTime"].FillWeight = 150;
-            dgvStudySessions.Columns["EndTime"].FillWeight = 150;
+            ctrlList.DataGridView.Columns["StudyBlockSessionNumber"].FillWeight = 65;
+            ctrlList.DataGridView.Columns["StudyingTime"].FillWeight = 85;
+            ctrlList.DataGridView.Columns["ActualTakenTime"].FillWeight = 85;
+            ctrlList.DataGridView.Columns["WastedPausedTime"].FillWeight = 85;
+            ctrlList.DataGridView.Columns["StartTime"].FillWeight = 150;
+            ctrlList.DataGridView.Columns["EndTime"].FillWeight = 150;
         }
         private  void frmStudySessionsHistory_Shown(object sender, EventArgs e)
         {
@@ -173,5 +176,7 @@ namespace PomodoroApp
           
             Fill_DataGridView();
         }
+
+        
     }
 }

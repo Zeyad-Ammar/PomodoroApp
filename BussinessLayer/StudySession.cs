@@ -43,10 +43,14 @@ namespace BussinessLayer
             DataLayer.StudySessions.UpdateEndTimeStudySessionAsync(ID, EndTime.Value ,SessionTime);
         }
 
-        public static async Task<DataTable> GetAllStudySessionsAsync()
+        public static async Task<DataTable> GetAllStudySessionsAsync(int pageNumber,int rowsInPage)
         {
-            return await DataLayer.StudySessions.GetAllStudySessionsAsync();
+            return await DataLayer.StudySessions.GetAllStudySessionsAsync( pageNumber,  rowsInPage);
         }
 
+        public static async Task<int> CountTotalStudySessions()
+        {
+            return await DataLayer.StudySessions.CountRowsInStudySessionsTable();
+        }
     }
 }

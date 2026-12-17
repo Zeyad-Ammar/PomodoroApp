@@ -88,7 +88,7 @@ namespace DataLayer
         }
 
 
-        public static async Task<DataTable> GetAllStudySessionsAsync()
+        public static async Task<DataTable> GetAllStudySessionsAsync(int pageNumber, int rowsInPage)
         {
             DataTable dt = new DataTable();
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -98,7 +98,8 @@ namespace DataLayer
                 using (SqlCommand cmd = new SqlCommand(storedProcedure, sqlConnection))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
-
+                    cmd.Parameters.AddWithValue("@PageNumber", pageNumber);
+                    cmd.Parameters.AddWithValue("@NumberOfRows", rowsInPage);
 
                     try
                     {
@@ -126,5 +127,36 @@ namespace DataLayer
             return dt;
         }
 
+        public static async Task<int> CountRowsInStudySessionsTable()
+        {
+            int count = -1;
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var query = @"select count(*) from StudySessions";
+
+                using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                {
+
+
+                    try
+                    {
+                        await sqlConnection.OpenAsync();
+
+                        var ret = await cmd.ExecuteScalarAsync();
+                        int.TryParse(ret.ToString(), out count);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't count rows of study sessions table cuz " + ex.Message);
+                    }
+
+
+                }
+
+            }
+
+
+            return count;
+        }
     }
 }

@@ -10,18 +10,20 @@ namespace DataLayer
 {
     public class Breaks
     {
-        public static async Task<int> AddNewBreakAsync(int SessionID,DateTime StartTime)
+        public static async Task<int> AddNewBreakAsync(int SessionID,DateTime StartTime,bool isLongBreak)
         {
             int newID = -1;
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
             {
-                var query = @"insert into Breaks (StartTime,SessionID) values (@StartTime,@SessionID);
+                var query = @"insert into Breaks (StartTime,SessionID,IsLongBreak) values (@StartTime,@SessionID,@IsLongBreak);
                 select Scope_Identity();";
 
                 using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
                 {
                     cmd.Parameters.AddWithValue("StartTime", StartTime);
                     cmd.Parameters.AddWithValue("SessionID", SessionID);
+                    cmd.Parameters.AddWithValue("IsLongBreak", isLongBreak);
+
 
 
                     try
@@ -83,7 +85,7 @@ namespace DataLayer
             return isUpdated;
         }
 
-        public static async Task<DataTable> GetAllBreaksAsync()
+        public static async Task<DataTable> GetAllBreaksAsync(int pageNumber, int rowsInPage)
         {
             DataTable dt = new DataTable();
             using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
@@ -93,6 +95,8 @@ namespace DataLayer
                 using (SqlCommand cmd = new SqlCommand(storedProcedure, sqlConnection))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@PageNumber", pageNumber);
+                    cmd.Parameters.AddWithValue("@NumberOfRows", rowsInPage);
 
 
                     try
@@ -119,6 +123,38 @@ namespace DataLayer
 
 
             return dt;
+        }
+
+        public static async Task<int> CountRowsInBreaksTable()
+        {
+            int count = -1;
+            using (SqlConnection sqlConnection = new SqlConnection(DatabaseAccess.ConnectionString))
+            {
+                var query = @"select count(*) from Breaks";
+
+                using (SqlCommand cmd = new SqlCommand(query, sqlConnection))
+                {
+
+
+                    try
+                    {
+                        await sqlConnection.OpenAsync();
+
+                        var ret = await cmd.ExecuteScalarAsync();
+                        int.TryParse(ret.ToString(), out count);
+                    }
+                    catch (Exception ex)
+                    {
+                        throw new Exception("Can't count rows of Breaks table cuz " + ex.Message);
+                    }
+
+
+                }
+
+            }
+
+
+            return count;
         }
 
     }

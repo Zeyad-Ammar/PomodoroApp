@@ -22,127 +22,125 @@ namespace PomodoroApp
 
         private void Configure_DataGridView()
         {
-            dgvBreaks.AutoGenerateColumns = true;
-            dgvBreaks.ReadOnly = true;
-            dgvBreaks.AllowUserToAddRows = false;
-            dgvBreaks.AllowUserToDeleteRows = false;
-            dgvBreaks.AllowUserToResizeRows = false;
-            dgvBreaks.MultiSelect = false;
-            dgvBreaks.SelectionMode =
+            ctrlList.DataGridView.AutoGenerateColumns = true;
+            ctrlList.DataGridView.ReadOnly = true;
+            ctrlList.DataGridView.AllowUserToAddRows = false;
+            ctrlList.DataGridView.AllowUserToDeleteRows = false;
+            ctrlList.DataGridView.AllowUserToResizeRows = false;
+            ctrlList.DataGridView.MultiSelect = false;
+            ctrlList.DataGridView.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
 
-            dgvBreaks.RowHeadersVisible = false;
-            dgvBreaks.BorderStyle = BorderStyle.None;
-            dgvBreaks.CellBorderStyle =
+            ctrlList.DataGridView.RowHeadersVisible = false;
+            ctrlList.DataGridView.BorderStyle = BorderStyle.None;
+            ctrlList.DataGridView.CellBorderStyle =
                 DataGridViewCellBorderStyle.SingleHorizontal;
 
-            dgvBreaks.GridColor =
+            ctrlList.DataGridView.GridColor =
                 Color.FromArgb(235, 238, 242);
 
-            dgvBreaks.BackgroundColor = Color.White;
-            dgvBreaks.EnableHeadersVisualStyles = false;
+            ctrlList.DataGridView.BackgroundColor = Color.White;
+            ctrlList.DataGridView.EnableHeadersVisualStyles = false;
 
             // Header
-            dgvBreaks.ColumnHeadersDefaultCellStyle.BackColor =
+            ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.BackColor =
                 Color.FromArgb(30, 41, 59);
 
-            dgvBreaks.ColumnHeadersDefaultCellStyle.ForeColor =
+            ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.ForeColor =
                 Color.White;
 
-            dgvBreaks.ColumnHeadersDefaultCellStyle.Font =
+            ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.Font =
                 new Font("Segoe UI", 14, FontStyle.Bold);
 
-            dgvBreaks.ColumnHeadersHeight = 45;
-            dgvBreaks.ColumnHeadersHeightSizeMode =
+            ctrlList.DataGridView.ColumnHeadersHeight = 45;
+            ctrlList.DataGridView.ColumnHeadersHeightSizeMode =
                 DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
 
             // Rows
-            dgvBreaks.DefaultCellStyle.Font =
+            ctrlList.DataGridView.DefaultCellStyle.Font =
                 new Font("Segoe UI", 11, FontStyle.Bold);
 
-            dgvBreaks.DefaultCellStyle.ForeColor =
+            ctrlList.DataGridView.DefaultCellStyle.ForeColor =
                 Color.FromArgb(51, 65, 85);
 
-            dgvBreaks.DefaultCellStyle.BackColor =
+            ctrlList.DataGridView.DefaultCellStyle.BackColor =
                 Color.White;
 
-            dgvBreaks.DefaultCellStyle.SelectionBackColor =
+            ctrlList.DataGridView.DefaultCellStyle.SelectionBackColor =
                 Color.FromArgb(219, 234, 254);
 
-            dgvBreaks.DefaultCellStyle.SelectionForeColor =
+            ctrlList.DataGridView.DefaultCellStyle.SelectionForeColor =
                 Color.FromArgb(30, 41, 59);
 
-            dgvBreaks.AlternatingRowsDefaultCellStyle.BackColor =
+            ctrlList.DataGridView.AlternatingRowsDefaultCellStyle.BackColor =
                 Color.FromArgb(248, 250, 252);
 
-            dgvBreaks.RowTemplate.Height = 48;
+            ctrlList.DataGridView.RowTemplate.Height = 43;
         }
 
         private void CustomizeColumns()
         {
-            dgvBreaks.Columns["StartTime"].HeaderText =
-                "Started At";
+            ctrlList.DataGridView.Columns["StartTime"].HeaderText =
+                "Start Time";
 
-            dgvBreaks.Columns["EndTime"].HeaderText =
-                "Ended At";
+            ctrlList.DataGridView.Columns["EndTime"].HeaderText =
+                "End Time";
 
-            dgvBreaks.Columns["breakType"].HeaderText =
+            ctrlList.DataGridView.Columns["breakType"].HeaderText =
                 "Break Type";
 
-            dgvBreaks.Columns["BreakTime"].HeaderText =
+            ctrlList.DataGridView.Columns["BreakTime"].HeaderText =
                 "Break Duration";
 
-            dgvBreaks.Columns["ActualTimeUntilStartNextBlockSession"].HeaderText =
+            ctrlList.DataGridView.Columns["ActualTimeUntilStartNextBlockSession"].HeaderText =
                 "Time Until Next Session";
 
 
             // Date formatting
-            dgvBreaks.Columns["StartTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["StartTime"].DefaultCellStyle.Format =
                 "MMM dd, yyyy  hh:mm tt";
 
-            dgvBreaks.Columns["EndTime"].DefaultCellStyle.Format =
+            ctrlList.DataGridView.Columns["EndTime"].DefaultCellStyle.Format =
                 "MMM dd, yyyy  hh:mm tt";
 
 
             // Alignment
-            dgvBreaks.Columns["StartTime"].DefaultCellStyle.Alignment =
+            ctrlList.DataGridView.Columns["StartTime"].DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleLeft;
 
-            dgvBreaks.Columns["EndTime"].DefaultCellStyle.Alignment =
+            ctrlList.DataGridView.Columns["EndTime"].DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleLeft;
 
-            dgvBreaks.Columns["breakType"].DefaultCellStyle.Alignment =
+            ctrlList.DataGridView.Columns["breakType"].DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            dgvBreaks.Columns["BreakTime"].DefaultCellStyle.Alignment =
+            ctrlList.DataGridView.Columns["BreakTime"].DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
-            dgvBreaks.Columns["ActualTimeUntilStartNextBlockSession"]
+            ctrlList.DataGridView.Columns["ActualTimeUntilStartNextBlockSession"]
                 .DefaultCellStyle.Alignment =
                 DataGridViewContentAlignment.MiddleCenter;
 
 
             // Widths
-            dgvBreaks.AutoSizeColumnsMode =
+            ctrlList.DataGridView.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
 
-            dgvBreaks.Columns["StartTime"].FillWeight = 145;
-            dgvBreaks.Columns["EndTime"].FillWeight = 145;
-            dgvBreaks.Columns["breakType"].FillWeight = 90;
-            dgvBreaks.Columns["BreakTime"].FillWeight = 85;
+            ctrlList.DataGridView.Columns["StartTime"].FillWeight = 145;
+            ctrlList.DataGridView.Columns["EndTime"].FillWeight = 145;
+            ctrlList.DataGridView.Columns["breakType"].FillWeight = 90;
+            ctrlList.DataGridView.Columns["BreakTime"].FillWeight = 85;
 
-            dgvBreaks.Columns["ActualTimeUntilStartNextBlockSession"]
+            ctrlList.DataGridView.Columns["ActualTimeUntilStartNextBlockSession"]
                 .FillWeight = 125;
         }
 
         private async void Fill_DataGridView()
         {
-            _breaks = await Break.GetBreaksHistoryAsync();
+            await ctrlList.SetCtrlInfo("Breaks History", Break.GetBreaksHistoryAsync,Break.CountTotalBreaks,this.Close,14);
 
-            dgvBreaks.DataSource = null;
-            dgvBreaks.DataSource = _breaks;
 
-            if (dgvBreaks.Columns.Count == 0)
+            if (ctrlList.DataGridView.Columns.Count == 0)
                 return;
 
             CustomizeColumns();

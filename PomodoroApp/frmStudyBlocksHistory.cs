@@ -49,7 +49,7 @@ namespace PomodoroApp
 
             ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             ctrlList.DataGridView.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 18, FontStyle.Bold);
+                new Font("Segoe UI", 14, FontStyle.Bold);
 
             ctrlList.DataGridView.ColumnHeadersHeight = 45;
             ctrlList.DataGridView.ColumnHeadersHeightSizeMode =
@@ -57,7 +57,7 @@ namespace PomodoroApp
 
             // Rows
             ctrlList.DataGridView.DefaultCellStyle.Font =
-                new Font("Segoe UI", 12,FontStyle.Bold);
+                new Font("Segoe UI", 11,FontStyle.Bold);
 
             ctrlList.DataGridView.DefaultCellStyle.ForeColor =
                 Color.FromArgb(51, 65, 85);
@@ -73,7 +73,7 @@ namespace PomodoroApp
             ctrlList.DataGridView.AlternatingRowsDefaultCellStyle.BackColor =
                 Color.FromArgb(248, 250, 252);
 
-            ctrlList.DataGridView.RowTemplate.Height = 42;
+            ctrlList.DataGridView.RowTemplate.Height = 43;
 
             ctrlList.DataGridView.ColumnHeadersHeightSizeMode =
                  DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
@@ -86,6 +86,8 @@ namespace PomodoroApp
 
             if (ctrlList.DataGridView.Columns.Count == 0)
                 return;
+
+
 
             // Column headers
             ctrlList.DataGridView.Columns["StartTime"].HeaderText = "Start Time";
