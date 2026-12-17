@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmBreaksHistory));
             this.ctrlList = new PomodoroApp.ctrlLists();
             this.SuspendLayout();
             // 
@@ -38,6 +39,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.ctrlList.Location = new System.Drawing.Point(1, 3);
             this.ctrlList.Name = "ctrlList";
+            this.ctrlList.RowsInPage = 1;
             this.ctrlList.Size = new System.Drawing.Size(1417, 725);
             this.ctrlList.TabIndex = 0;
             // 
@@ -47,9 +49,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1420, 731);
             this.Controls.Add(this.ctrlList);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frmBreaksHistory";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "frmBreaksHistory";
+            this.Text = "Breaks History";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Shown += new System.EventHandler(this.frmBreaksHistory_Shown);
             this.ResumeLayout(false);

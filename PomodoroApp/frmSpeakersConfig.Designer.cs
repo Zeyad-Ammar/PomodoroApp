@@ -48,7 +48,7 @@
             // 
             // cbSpeakerDevices
             // 
-            this.cbSpeakerDevices.BackColor = System.Drawing.Color.PaleTurquoise;
+            this.cbSpeakerDevices.BackColor = System.Drawing.Color.White;
             this.cbSpeakerDevices.DropDownHeight = 300;
             this.cbSpeakerDevices.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.cbSpeakerDevices.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

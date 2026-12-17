@@ -124,7 +124,7 @@
             // btnOk
             // 
             this.btnOk.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnOk.FlatAppearance.BorderSize = 0;
+            this.btnOk.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btnOk.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Lime;
             this.btnOk.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOk.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -140,7 +140,7 @@
             // btnCancel
             // 
             this.btnCancel.BackColor = System.Drawing.Color.Crimson;
-            this.btnCancel.FlatAppearance.BorderSize = 0;
+            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Red;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));

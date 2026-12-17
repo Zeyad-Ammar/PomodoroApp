@@ -88,8 +88,7 @@
             // 
             this.btnAddMessage.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnAddMessage.BackColor = System.Drawing.Color.LimeGreen;
-            this.btnAddMessage.FlatAppearance.BorderColor = System.Drawing.Color.Chartreuse;
-            this.btnAddMessage.FlatAppearance.BorderSize = 2;
+            this.btnAddMessage.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btnAddMessage.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Lime;
             this.btnAddMessage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAddMessage.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -105,8 +104,7 @@
             // 
             this.btnCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCancel.BackColor = System.Drawing.Color.Crimson;
-            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Red;
-            this.btnCancel.FlatAppearance.BorderSize = 2;
+            this.btnCancel.FlatAppearance.BorderColor = System.Drawing.Color.Black;
             this.btnCancel.FlatAppearance.MouseOverBackColor = System.Drawing.Color.Red;
             this.btnCancel.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCancel.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
