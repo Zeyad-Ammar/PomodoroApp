@@ -59,9 +59,8 @@ namespace PomodoroApp
         {
             dgvList.DataSource=await LoadPageData?.Invoke(pageNumber, RowsInPage);
 
-            btnNext.Enabled = pageNumber != _totalPagesNumber;
+            btnNext.Enabled = pageNumber != _totalPagesNumber && _totalPagesNumber != 0;
             btnPrevious.Enabled = pageNumber != 1;
-
             lbPage.Text = $"Page {pageNumber}";
 
         }

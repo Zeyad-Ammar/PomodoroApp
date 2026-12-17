@@ -170,7 +170,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>tHUbQ/YvC+9Un2cCPvVyhCGvlNCJKPzmQz3+KkMbDAA=</dsig:DigestValue>
+        <dsig:DigestValue>1VJpqHC7q71cHjLqTpgb80i/CM5AnemU95pIIF2X4Kk=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

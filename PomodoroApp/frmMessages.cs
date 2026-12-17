@@ -20,105 +20,109 @@ namespace PomodoroApp
 
         }
 
-        
-        private void Messages_Load(object sender, EventArgs e)
+
+
+        private void Configure_DataGridView()
         {
-            FillGridAsync();
-        }
+            dgvMessages.AutoGenerateColumns = true;
+            dgvMessages.ReadOnly = true;
+            dgvMessages.AllowUserToAddRows = false;
+            dgvMessages.AllowUserToDeleteRows = false;
+            dgvMessages.AllowUserToResizeRows = false;
+            dgvMessages.MultiSelect = false;
+            dgvMessages.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
+           dgvMessages.RowHeadersVisible = false;
+           dgvMessages.BorderStyle = BorderStyle.None;
+           dgvMessages.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+           dgvMessages.GridColor = Color.FromArgb(235, 238, 242);
 
-        private void DesignGrid()
-        {
-            // General appearance
-            dgvMessages.BorderStyle = BorderStyle.None;
-            dgvMessages.BackgroundColor = Color.FromArgb(248, 250, 252);
-            dgvMessages.GridColor = Color.FromArgb(225, 232, 238);
-
-            // Headers
+            dgvMessages.BackgroundColor = Color.White;
             dgvMessages.EnableHeadersVisualStyles = false;
-            dgvMessages.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+
+            // Header
             dgvMessages.ColumnHeadersDefaultCellStyle.BackColor =
-                Color.FromArgb(40, 106, 142);
+                Color.FromArgb(30, 41, 59);
+
             dgvMessages.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvMessages.ColumnHeadersDefaultCellStyle.Font =
-                new Font("Segoe UI", 11, FontStyle.Bold);
-            dgvMessages.ColumnHeadersDefaultCellStyle.Alignment =
-                DataGridViewContentAlignment.MiddleLeft;
+                new Font("Segoe UI", 14, FontStyle.Bold);
 
-            dgvMessages.ColumnHeadersHeight = 48;
+            dgvMessages.ColumnHeadersHeight = 45;
             dgvMessages.ColumnHeadersHeightSizeMode =
                 DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
 
             // Rows
-            dgvMessages.DefaultCellStyle.BackColor = Color.White;
-            dgvMessages.DefaultCellStyle.ForeColor =
-                Color.FromArgb(45, 55, 65);
             dgvMessages.DefaultCellStyle.Font =
-                new Font("Segoe UI", 10, FontStyle.Regular);
+                new Font("Segoe UI", 11, FontStyle.Bold);
+
+            dgvMessages.DefaultCellStyle.ForeColor =
+                Color.FromArgb(51, 65, 85);
+
+            dgvMessages.DefaultCellStyle.BackColor = Color.White;
 
             dgvMessages.DefaultCellStyle.SelectionBackColor =
-                Color.FromArgb(201, 229, 245);
+                Color.FromArgb(219, 234, 254);
+
             dgvMessages.DefaultCellStyle.SelectionForeColor =
-                Color.FromArgb(30, 60, 80);
+                Color.FromArgb(30, 41, 59);
 
-            // Alternating rows
             dgvMessages.AlternatingRowsDefaultCellStyle.BackColor =
-                Color.FromArgb(237, 245, 250);
+                Color.FromArgb(248, 250, 252);
 
-            // Row settings
-            dgvMessages.RowTemplate.Height = 48;
-            dgvMessages.RowHeadersVisible = false;
-            dgvMessages.RowHeadersWidthSizeMode =
-                DataGridViewRowHeadersWidthSizeMode.DisableResizing;
+            dgvMessages.RowTemplate.Height = 43;
 
-            dgvMessages.SelectionMode =
-                DataGridViewSelectionMode.FullRowSelect;
-            dgvMessages.MultiSelect = false;
-
-            dgvMessages.CellBorderStyle =
-                DataGridViewCellBorderStyle.SingleHorizontal;
-
-            dgvMessages.AllowUserToResizeRows = false;
-            dgvMessages.AllowUserToAddRows = false;
-            dgvMessages.AllowUserToDeleteRows = false;
-
-            // Column sizing
-            dgvMessages.AutoSizeColumnsMode =
-                DataGridViewAutoSizeColumnsMode.Fill;
-
-            dgvMessages.DefaultCellStyle.Padding =
-                new Padding(8, 4, 8, 4);
-
-            // Message wrapping
-            dgvMessages.DefaultCellStyle.WrapMode =
-                DataGridViewTriState.True;
-
-            dgvMessages.AutoSizeRowsMode =
-                DataGridViewAutoSizeRowsMode.AllCells;
+            dgvMessages.ColumnHeadersHeightSizeMode =
+                 DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
         }
 
-
-        private async void FillGridAsync()
+        private async void Fill_DataGridView()
         {
-
             messages = await EncouragementMessage.GetAllMessagesAsync();
 
             dgvMessages.DataSource = messages;
 
-            DesignGrid();
+            if (dgvMessages.Columns.Count == 0)
+                return;
 
-            dgvMessages.Columns[0].Visible = false;
+            // Hidden columns
+            dgvMessages.Columns["ID"].Visible = false;
 
-            dgvMessages.Columns[1].HeaderText = "Encouragement Message";
-            dgvMessages.Columns[1].FillWeight = 80;
+            // Column headers
+            dgvMessages.Columns["Message"].HeaderText = "Encouragement Message";
+            dgvMessages.Columns["AddedTime"].HeaderText = "Add Date";
+            dgvMessages.Columns["EditTime"].HeaderText = "Edit Date";
 
-            dgvMessages.Columns[2].HeaderText = "Add Date";
-            dgvMessages.Columns[2].FillWeight = 10;
-            dgvMessages.Columns[2].DefaultCellStyle.Format = "dd MMM yyyy";
+            // Date formatting
+            dgvMessages.Columns["AddedTime"].DefaultCellStyle.Format =
+                "dd MMM yyyy";
 
-            dgvMessages.Columns[3].HeaderText = "Edit Date";
-            dgvMessages.Columns[3].FillWeight = 10;
-            dgvMessages.Columns[3].DefaultCellStyle.Format = "dd MMM yyyy";
+            dgvMessages.Columns["EditTime"].DefaultCellStyle.Format =
+                "dd MMM yyyy";
+
+            // Alignment
+            dgvMessages.Columns["Message"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleLeft;
+
+            dgvMessages.Columns["AddedTime"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            dgvMessages.Columns["EditTime"].DefaultCellStyle.Alignment =
+                DataGridViewContentAlignment.MiddleCenter;
+
+            // Column widths
+            dgvMessages.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvMessages.Columns["Message"].FillWeight = 80;
+            dgvMessages.Columns["AddedTime"].FillWeight = 10;
+            dgvMessages.Columns["EditTime"].FillWeight = 10;
+        }
+
+        private void Messages_Load(object sender, EventArgs e)
+        {
+            Configure_DataGridView();
+            Fill_DataGridView();
         }
 
         private void btnCancel_Click(object sender, EventArgs e)
@@ -132,7 +136,7 @@ namespace PomodoroApp
             frmAddEditMessage frmAddEditMessage = new frmAddEditMessage();
             frmAddEditMessage.ShowDialog();
 
-            FillGridAsync();
+            Fill_DataGridView();
 
         }
 
@@ -142,7 +146,7 @@ namespace PomodoroApp
             frmAddEditMessage frmAddEditMessage =new frmAddEditMessage(messageID);
             frmAddEditMessage.ShowDialog();
 
-            FillGridAsync();
+            Fill_DataGridView();
         }
 
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -154,7 +158,7 @@ namespace PomodoroApp
                await EncouragementMessage.DeleteMessageAsync(messageID);
             }
 
-            FillGridAsync();
+            Fill_DataGridView();
         }
     }
 }
