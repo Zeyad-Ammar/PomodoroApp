@@ -163,14 +163,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2482600">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2491816">
       <assemblyIdentity name="PomodoroApp" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>scyMoZUUcJI1dSz8DysCO8/Cw2cTOkOkt5DK54yq1WI=</dsig:DigestValue>
+        <dsig:DigestValue>tHUbQ/YvC+9Un2cCPvVyhCGvlNCJKPzmQz3+KkMbDAA=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

@@ -221,9 +221,9 @@
             this.lbMinSessionsInStudyBlock.ForeColor = System.Drawing.Color.DimGray;
             this.lbMinSessionsInStudyBlock.Location = new System.Drawing.Point(947, 555);
             this.lbMinSessionsInStudyBlock.Name = "lbMinSessionsInStudyBlock";
-            this.lbMinSessionsInStudyBlock.Size = new System.Drawing.Size(562, 42);
+            this.lbMinSessionsInStudyBlock.Size = new System.Drawing.Size(590, 42);
             this.lbMinSessionsInStudyBlock.TabIndex = 24;
-            this.lbMinSessionsInStudyBlock.Text = "Minimum Sessions in Study Block:";
+            this.lbMinSessionsInStudyBlock.Text = "Minimum Sessions # in Study Block:";
             this.lbMinSessionsInStudyBlock.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMinSessionsInStudyBlockValue
@@ -244,9 +244,9 @@
             this.lbMinSessiontime.ForeColor = System.Drawing.Color.Navy;
             this.lbMinSessiontime.Location = new System.Drawing.Point(947, 81);
             this.lbMinSessiontime.Name = "lbMinSessiontime";
-            this.lbMinSessiontime.Size = new System.Drawing.Size(385, 42);
+            this.lbMinSessiontime.Size = new System.Drawing.Size(396, 42);
             this.lbMinSessiontime.TabIndex = 26;
-            this.lbMinSessiontime.Text = "Minimum Session time:";
+            this.lbMinSessiontime.Text = "Minimum Session Time:";
             this.lbMinSessiontime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMinSessionTimeValue
@@ -267,9 +267,9 @@
             this.lbMaxSessionTime.ForeColor = System.Drawing.Color.Navy;
             this.lbMaxSessionTime.Location = new System.Drawing.Point(947, 2);
             this.lbMaxSessionTime.Name = "lbMaxSessionTime";
-            this.lbMaxSessionTime.Size = new System.Drawing.Size(384, 42);
+            this.lbMaxSessionTime.Size = new System.Drawing.Size(402, 42);
             this.lbMaxSessionTime.TabIndex = 11;
-            this.lbMaxSessionTime.Text = "Maximum session time:";
+            this.lbMaxSessionTime.Text = "Maximum Session Time:";
             this.lbMaxSessionTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMaxSessionTimeValue
@@ -313,9 +313,9 @@
             this.lbAvgShortBreakTime.ForeColor = System.Drawing.Color.Chocolate;
             this.lbAvgShortBreakTime.Location = new System.Drawing.Point(5, 239);
             this.lbAvgShortBreakTime.Name = "lbAvgShortBreakTime";
-            this.lbAvgShortBreakTime.Size = new System.Drawing.Size(459, 42);
+            this.lbAvgShortBreakTime.Size = new System.Drawing.Size(445, 42);
             this.lbAvgShortBreakTime.TabIndex = 6;
-            this.lbAvgShortBreakTime.Text = "Average Short Breaks Time:";
+            this.lbAvgShortBreakTime.Text = "Average Short Break Time:";
             this.lbAvgShortBreakTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbAvgShortBreakTimeValue
@@ -358,9 +358,9 @@
             this.lbMinShortBreakTime.ForeColor = System.Drawing.Color.Chocolate;
             this.lbMinShortBreakTime.Location = new System.Drawing.Point(947, 239);
             this.lbMinShortBreakTime.Name = "lbMinShortBreakTime";
-            this.lbMinShortBreakTime.Size = new System.Drawing.Size(487, 42);
+            this.lbMinShortBreakTime.Size = new System.Drawing.Size(473, 42);
             this.lbMinShortBreakTime.TabIndex = 27;
-            this.lbMinShortBreakTime.Text = "Minimum Short Breaks Time:";
+            this.lbMinShortBreakTime.Text = "Minimum Short Break Time:";
             this.lbMinShortBreakTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMaxShortBreakTime
@@ -370,9 +370,9 @@
             this.lbMaxShortBreakTime.ForeColor = System.Drawing.Color.Chocolate;
             this.lbMaxShortBreakTime.Location = new System.Drawing.Point(947, 160);
             this.lbMaxShortBreakTime.Name = "lbMaxShortBreakTime";
-            this.lbMaxShortBreakTime.Size = new System.Drawing.Size(493, 42);
+            this.lbMaxShortBreakTime.Size = new System.Drawing.Size(479, 42);
             this.lbMaxShortBreakTime.TabIndex = 30;
-            this.lbMaxShortBreakTime.Text = "Maximum Short Breaks Time:";
+            this.lbMaxShortBreakTime.Text = "Maximum Short Break Time:";
             this.lbMaxShortBreakTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMaxShortBreakTimeValue
@@ -416,9 +416,9 @@
             this.lbMaxLongBreaksTime.ForeColor = System.Drawing.Color.Brown;
             this.lbMaxLongBreaksTime.Location = new System.Drawing.Point(947, 318);
             this.lbMaxLongBreaksTime.Name = "lbMaxLongBreaksTime";
-            this.lbMaxLongBreaksTime.Size = new System.Drawing.Size(488, 42);
+            this.lbMaxLongBreaksTime.Size = new System.Drawing.Size(474, 42);
             this.lbMaxLongBreaksTime.TabIndex = 34;
-            this.lbMaxLongBreaksTime.Text = "Maximum Long Breaks Time:";
+            this.lbMaxLongBreaksTime.Text = "Maximum Long Break Time:";
             this.lbMaxLongBreaksTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMaxLongBreaksTimeValue
@@ -439,9 +439,9 @@
             this.lbMinLongBreakTime.ForeColor = System.Drawing.Color.Brown;
             this.lbMinLongBreakTime.Location = new System.Drawing.Point(947, 397);
             this.lbMinLongBreakTime.Name = "lbMinLongBreakTime";
-            this.lbMinLongBreakTime.Size = new System.Drawing.Size(482, 42);
+            this.lbMinLongBreakTime.Size = new System.Drawing.Size(468, 42);
             this.lbMinLongBreakTime.TabIndex = 32;
-            this.lbMinLongBreakTime.Text = "Minimum Long Breaks Time:";
+            this.lbMinLongBreakTime.Text = "Minimum Long Break Time:";
             this.lbMinLongBreakTime.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMinLongBreakTimeValue
@@ -496,9 +496,9 @@
             this.lbMaxSessionsInStudyBlock.ForeColor = System.Drawing.Color.DimGray;
             this.lbMaxSessionsInStudyBlock.Location = new System.Drawing.Point(947, 476);
             this.lbMaxSessionsInStudyBlock.Name = "lbMaxSessionsInStudyBlock";
-            this.lbMaxSessionsInStudyBlock.Size = new System.Drawing.Size(554, 42);
+            this.lbMaxSessionsInStudyBlock.Size = new System.Drawing.Size(592, 42);
             this.lbMaxSessionsInStudyBlock.TabIndex = 12;
-            this.lbMaxSessionsInStudyBlock.Text = "Maxmum Sessions in Study block:";
+            this.lbMaxSessionsInStudyBlock.Text = "Maximum Sessions # in Study block:";
             this.lbMaxSessionsInStudyBlock.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbMaxSessionsInStudyBlockValue
@@ -519,9 +519,9 @@
             this.lbAvgSessionsPerStudyBlock.ForeColor = System.Drawing.Color.DimGray;
             this.lbAvgSessionsPerStudyBlock.Location = new System.Drawing.Point(5, 555);
             this.lbAvgSessionsPerStudyBlock.Name = "lbAvgSessionsPerStudyBlock";
-            this.lbAvgSessionsPerStudyBlock.Size = new System.Drawing.Size(555, 42);
+            this.lbAvgSessionsPerStudyBlock.Size = new System.Drawing.Size(562, 42);
             this.lbAvgSessionsPerStudyBlock.TabIndex = 9;
-            this.lbAvgSessionsPerStudyBlock.Text = "Average Sessions per Study Block:";
+            this.lbAvgSessionsPerStudyBlock.Text = "Average Sessions # in Study Block:";
             this.lbAvgSessionsPerStudyBlock.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             // 
             // lbAvgSessionsPerStudyBlockValue
@@ -695,6 +695,8 @@
             // btnFilter
             // 
             this.btnFilter.BackColor = System.Drawing.Color.LightSeaGreen;
+            this.btnFilter.FlatAppearance.MouseOverBackColor = System.Drawing.Color.MediumTurquoise;
+            this.btnFilter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnFilter.Font = new System.Drawing.Font("Times New Roman", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnFilter.ForeColor = System.Drawing.Color.White;
             this.btnFilter.Location = new System.Drawing.Point(11, 175);

@@ -139,7 +139,7 @@
             this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.Name = "frmExtraTime";
             this.ShowInTaskbar = false;
-            this.Text = "Pomodoro";
+            this.Text = "Add Extra Time";
             this.TopMost = true;
             this.Load += new System.EventHandler(this.frmExtraTime_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
