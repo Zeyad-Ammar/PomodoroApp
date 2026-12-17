@@ -72,17 +72,20 @@ namespace PomodoroApp
             _timeInSec = 0;
             timer1.Start();
             btnStart.Enabled = false;
-            MainMenu.Enabled = false;
+           
             btnPause.Enabled = true;
 
             if (_isFocusSession)
             {
                 _currentStudySession=await StudySession.CreateNewSessionAsync(_currentStudyBlock.ID);
+                MainMenu.Enabled = false;
             }
             else
             {
                 _currentBreak=await Break.CreateNewBreakAsync(_currentStudySession.ID,
                     AppSettings.IsLongBreak(_nextStartsessionNumber-1)? Break.enBreakType.LONG:Break.enBreakType.SHORT);
+                MainMenu.Enabled = true;
+                settingsToolStripMenuItem.Enabled = false;
             }
            
 
@@ -175,7 +178,7 @@ namespace PomodoroApp
             _currentStudySession.EndSessionAsync(AppSettings.TargetFocusTime(_addedTimeInMins));
             _nextStartsessionNumber++;
             MainMenu.Enabled = true;
-
+            settingsToolStripMenuItem.Enabled = true;
             lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber-1)? "Long":"Short") +" Break";
             UpdateTargetTimeLabel();
             
@@ -197,9 +200,10 @@ namespace PomodoroApp
             UpdateTargetTimeLabel();
             btnStart.Text = "Start Focus";
             MainMenu.Enabled = true;
+            settingsToolStripMenuItem.Enabled = true;
 
             _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
-            lbMessage.Text = _lastRandomMessage.message;
+            lbMessage.Text = string.IsNullOrEmpty(_lastRandomMessage.message) ? "No messages available." : _lastRandomMessage.message;
         }
 
         private void SetNewTimeSettings(object obj,frmSettings.settingsArg args)
@@ -296,10 +300,10 @@ namespace PomodoroApp
         }
 
        
-        private void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        private async void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            _currentStudyBlock.EndStudyBlockAsync();
+            await _currentStudyBlock.EndStudyBlockAsync();
 
             int timeInMin = _timeInSec / 60;
             if (_currentBreak != null && _currentBreak.EndTime == null)
@@ -321,7 +325,7 @@ namespace PomodoroApp
         private async void mainScreen_Shown(object sender, EventArgs e)
         {
             _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
-            lbMessage.Text = _lastRandomMessage.message;
+            lbMessage.Text = string.IsNullOrEmpty(_lastRandomMessage.message) ? "No messages available." : _lastRandomMessage.message;
         }
     }
 }
