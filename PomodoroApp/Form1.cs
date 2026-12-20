@@ -299,22 +299,22 @@ namespace PomodoroApp
             frmSpeakersConfig.Show();
         }
 
-       
+
         private async void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
         {
 
-            await _currentStudyBlock.EndStudyBlockAsync();
+            try
+            {
+                _currentStudyBlock.EndStudyBlock();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while ending the study block: " + ex.Message);
+            }
 
-            int timeInMin = _timeInSec / 60;
-            if (_currentBreak != null && _currentBreak.EndTime == null)
-            {
-                _currentBreak.EndBreak(timeInMin);
-            }
-            else if (_currentStudySession != null && _currentStudySession.EndTime == null)
-            {
-                _currentStudySession.EndSessionAsync(timeInMin);
-            }
+
         }
+
 
         private void historyToolStripMenuItem_Click(object sender, EventArgs e)
         {

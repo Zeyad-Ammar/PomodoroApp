@@ -31,9 +31,9 @@ namespace BussinessLayer
         }
 
 
-        public async Task EndStudyBlockAsync()
+        public  void EndStudyBlock()
         {
-             await DataLayer.StudyBlocks.UpdateStudyBlockEndTimeAsync(ID, DateTime.Now);
+              DataLayer.StudyBlocks.UpdateStudyBlockEndTime(ID, DateTime.Now);
         }
 
      
