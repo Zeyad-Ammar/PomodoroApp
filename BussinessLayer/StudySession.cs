@@ -28,6 +28,11 @@ namespace BussinessLayer
 
         public static async Task<StudySession> CreateNewSessionAsync(int StudyBlockID)
         {
+            if(StudyBlockID < 1)
+            {
+                throw new ArgumentException("Invalid study block ID");
+            }
+
             var session = new StudySession()
             {
                 StartTime = DateTime.Now
@@ -37,14 +42,24 @@ namespace BussinessLayer
             return session;
         }
 
-        public async void EndSessionAsync(int SessionTime)
+        public async Task EndSessionAsync(int SessionTime)
         {
+            if(ID < 1)
+            {
+                throw new ArgumentException("Invalid study session ID");
+            }
+
             EndTime = DateTime.Now;
-            DataLayer.StudySessions.UpdateEndTimeStudySessionAsync(ID, EndTime.Value ,SessionTime);
+            await DataLayer.StudySessions.UpdateEndTimeStudySessionAsync(ID, EndTime.Value ,SessionTime);
         }
 
         public static async Task<DataTable> GetAllStudySessionsAsync(int pageNumber,int rowsInPage)
         {
+            if (pageNumber < 1 || rowsInPage < 1)
+            {
+                throw new ArgumentException("Invalid page number or rows in page");
+            }
+
             return await DataLayer.StudySessions.GetAllStudySessionsAsync( pageNumber,  rowsInPage);
         }
 

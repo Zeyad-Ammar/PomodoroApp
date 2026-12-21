@@ -69,7 +69,7 @@ namespace DataLayer
                         await sqlConnection.OpenAsync();
 
                         isUpdated = await cmd.ExecuteNonQueryAsync() > 0;
-
+                        
                     }
                     catch (Exception ex)
                     {

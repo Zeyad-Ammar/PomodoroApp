@@ -18,6 +18,11 @@ namespace BussinessLayer
         public DateTime editTime { get; private set; }
         public static async Task<int> AddMessageAsync(string message)
         {
+            if(string.IsNullOrEmpty(message))
+            {
+                throw new ArgumentException("Invalid message");
+            }
+
             return await EncouragementMessages.AddMessageAsync(message);
         }
        
@@ -29,10 +34,18 @@ namespace BussinessLayer
         }
         public static async Task<bool> DeleteMessageAsync(int ID)
         {
+            if(ID < 1)
+            {
+                throw new ArgumentException("Invalid message ID");
+            }
             return await EncouragementMessages.DeleteMessageAsync(ID);
         }
         public async Task<bool> DeleteMessageAsync()
         {
+            if(ID < 1)
+            {
+                throw new ArgumentException("Invalid message ID");
+            }
             return await EncouragementMessages.DeleteMessageAsync(ID);
         }
 
@@ -43,16 +56,37 @@ namespace BussinessLayer
         }
         public static async Task<bool> EditMessageAsync(int ID,string EditedMessage)
         {
+            if(ID<1)
+            {
+                throw new ArgumentException("Invalid message ID");
+            }
+            else if(string.IsNullOrEmpty(EditedMessage))
+            {
+                throw new ArgumentException("Invalid edited message");
+            }
+
             return await EncouragementMessages.EditMessageAsync(ID, EditedMessage);
         }
         public async Task<bool> EditMessageAsync(string EditedMessage)
         {
+            if(ID < 1)
+            {
+                throw new ArgumentException("Invalid message ID");
+            }
+            else if(string.IsNullOrEmpty(EditedMessage))
+            {
+                throw new ArgumentException("Invalid edited message");
+            }
+
             return await EncouragementMessages.EditMessageAsync(ID,EditedMessage);
         }
         public static async Task<EncouragementMessage> GetMessageAsync(int ID)
         {
 
-            
+            if(ID < 1)
+            {
+                throw new ArgumentException("Invalid message ID");
+            }
 
             var message = await EncouragementMessages.GetMessageAsync(ID);
             if (message.ID!=-1)

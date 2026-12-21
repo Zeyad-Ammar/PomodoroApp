@@ -52,42 +52,58 @@ namespace PomodoroApp
         private async void mainScreen_Load(object sender, EventArgs e)
         {
 
-            btnPause.Enabled = false;
-
-            AppSettings.LoadTimeSettings();
-            AppSettings.LoadSpeakersSettings();
-            UpdateTargetTimeLabel();
-
-            _currentStudyBlock = await StudyBlock.CreateNewStudyBlockAsync();
-
+            try
+            {
+                _currentStudyBlock = await StudyBlock.CreateNewStudyBlockAsync();
+                btnPause.Enabled = false;
+                AppSettings.LoadTimeSettings();
+                AppSettings.LoadSpeakersSettings();
+            }catch (AccessViolationException ex)
+            {
+                MessageBox.Show("Access violation occurred while loading study block: so the default settings will be used.", "Info", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while loading study block: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                UpdateTargetTimeLabel();
+            }
 
            
         }
         private async void btnStart_Click(object sender, EventArgs e)
         {
 
-            StopAlarm();
-            if(frmExtraTime != null)
-                frmExtraTime.Close();
-            _timeInSec = 0;
-            timer1.Start();
-            btnStart.Enabled = false;
-           
-            btnPause.Enabled = true;
+            try
+            {
+                StopAlarm();
+                if (frmExtraTime != null)
+                    frmExtraTime.Close();
+                _timeInSec = 0;
+                timer1.Start();
+                btnStart.Enabled = false;
 
-            if (_isFocusSession)
+                btnPause.Enabled = true;
+
+                if (_isFocusSession)
+                {
+                    _currentStudySession = await StudySession.CreateNewSessionAsync(_currentStudyBlock.ID);
+                    MainMenu.Enabled = false;
+                }
+                else
+                {
+                    _currentBreak = await Break.CreateNewBreakAsync(_currentStudySession.ID,
+                        AppSettings.IsLongBreak(_nextStartsessionNumber - 1) ? Break.enBreakType.LONG : Break.enBreakType.SHORT);
+                    MainMenu.Enabled = true;
+                    settingsToolStripMenuItem.Enabled = false;
+                }
+
+            }catch (Exception ex)
             {
-                _currentStudySession=await StudySession.CreateNewSessionAsync(_currentStudyBlock.ID);
-                MainMenu.Enabled = false;
+                MessageBox.Show("Error occurred while starting session/break: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            else
-            {
-                _currentBreak=await Break.CreateNewBreakAsync(_currentStudySession.ID,
-                    AppSettings.IsLongBreak(_nextStartsessionNumber-1)? Break.enBreakType.LONG:Break.enBreakType.SHORT);
-                MainMenu.Enabled = true;
-                settingsToolStripMenuItem.Enabled = false;
-            }
-           
 
         }
 
@@ -165,67 +181,83 @@ namespace PomodoroApp
 
             }
         }
-        private void EndFocusSession()
+        private async void EndFocusSession()
         {
 
-            
-            _isFocusSession = false;
-            PlayAlarm();
-            timer1.Stop();
-            ShowExtraTimeForm();
-            btnPause.Enabled = false;
-            btnStart.Enabled = true;
-            _currentStudySession.EndSessionAsync(AppSettings.TargetFocusTime(_addedTimeInMins));
-            _nextStartsessionNumber++;
-            MainMenu.Enabled = true;
-            settingsToolStripMenuItem.Enabled = true;
-            lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber-1)? "Long":"Short") +" Break";
-            UpdateTargetTimeLabel();
-            
-            btnStart.Text = "Start Break";
+            try
+            {
+                _isFocusSession = false;
+                PlayAlarm();
+                timer1.Stop();
+                ShowExtraTimeForm();
+                btnPause.Enabled = false;
+                btnStart.Enabled = true;
+                await _currentStudySession.EndSessionAsync(AppSettings.TargetFocusTime(_addedTimeInMins));
+                _nextStartsessionNumber++;
+                MainMenu.Enabled = true;
+                settingsToolStripMenuItem.Enabled = true;
+                lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber - 1) ? "Long" : "Short") + " Break";
+                UpdateTargetTimeLabel();
 
+                btnStart.Text = "Start Break";
+            }catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while ending focus session: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
         private async void EndBreakAsync()
         {
+            try
+            {
+                _isFocusSession = true;
+                PlayAlarm();
+                timer1.Stop();
+                await _currentBreak.EndBreakAsync(AppSettings.TargetBreakTime(_nextStartsessionNumber - 1, _addedTimeInMins));
+                _addedTimeInMins = 0;
+                btnPause.Enabled = false;
+                btnStart.Enabled = true;
+                lbSessionsCounter.Text = " Session " + _nextStartsessionNumber.ToString();
+                UpdateTargetTimeLabel();
+                btnStart.Text = "Start Focus";
+                MainMenu.Enabled = true;
+                settingsToolStripMenuItem.Enabled = true;
 
-            _isFocusSession = true;
-            PlayAlarm();
-            timer1.Stop();
-            _currentBreak.EndBreak(AppSettings.TargetBreakTime(_nextStartsessionNumber - 1, _addedTimeInMins));
-            _addedTimeInMins = 0;
-            btnPause.Enabled = false;
-            btnStart.Enabled = true;
-            lbSessionsCounter.Text = " Session " + _nextStartsessionNumber.ToString();
-            UpdateTargetTimeLabel();
-            btnStart.Text = "Start Focus";
-            MainMenu.Enabled = true;
-            settingsToolStripMenuItem.Enabled = true;
-
-            _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
-            lbMessage.Text = string.IsNullOrEmpty(_lastRandomMessage.message) ? "No messages available." : _lastRandomMessage.message;
+               await LoadRandomMessageAsync();
+            }catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while ending break session: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void SetNewTimeSettings(object obj,frmSettings.settingsArg args)
         {
 
-
-            AppSettings.SaveTimeSettings(
-                args.sessionLength,
-                args.breakLength,
-                args.longBreakLength,
-                args.numOfSessionsForLongBreak,
-                args.defaultExtraAdd,
-                args.rewardMinEach
-                );
-
-            
-            UpdateTargetTimeLabel();
-
-            if (!_isFocusSession)
+            try
             {
-                lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber - 1) ? "Long" : "Short") + " Break";
-            }
+                AppSettings.SaveTimeSettings(
+                    args.sessionLength,
+                    args.breakLength,
+                    args.longBreakLength,
+                    args.numOfSessionsForLongBreak,
+                    args.defaultExtraAdd,
+                    args.rewardMinEach
+                    );
+
+
+                UpdateTargetTimeLabel();
+
+                if (!_isFocusSession)
+                {
+                    lbSessionsCounter.Text = (AppSettings.IsLongBreak(_nextStartsessionNumber - 1) ? "Long" : "Short") + " Break";
+                }
+            }catch (AccessViolationException ex)
+            {
+                MessageBox.Show("Access violation occurred while updating time settings: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while updating time settings: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }   
         }
 
        
@@ -288,7 +320,17 @@ namespace PomodoroApp
 
         private void SetNewSpeakersSettings(string DeviceName)
         {
-            AppSettings.SaveSpeakersSettings(DeviceName);
+            try
+            {
+                AppSettings.SaveSpeakersSettings(DeviceName);
+            }catch(AccessViolationException ex)
+            {
+                MessageBox.Show("Access violation occurred while updating speakers settings: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while updating time settings: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
 
@@ -309,7 +351,7 @@ namespace PomodoroApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error occurred while ending the study block: " + ex.Message);
+                MessageBox.Show("Error occurred while ending the study block: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
 
@@ -322,10 +364,21 @@ namespace PomodoroApp
             frmStatistics.Show();
         }
 
+        private async Task LoadRandomMessageAsync()
+        {
+            try
+            {
+                _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
+                lbMessage.Text = string.IsNullOrEmpty(_lastRandomMessage.message) ? "No messages available." : _lastRandomMessage.message;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error occurred while fetching random message: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private async void mainScreen_Shown(object sender, EventArgs e)
         {
-            _lastRandomMessage = await EncouragementMessage.GetRandomMessageAsync(_lastRandomMessage.ID);
-            lbMessage.Text = string.IsNullOrEmpty(_lastRandomMessage.message) ? "No messages available." : _lastRandomMessage.message;
+             await LoadRandomMessageAsync();
         }
     }
 }

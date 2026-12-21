@@ -31,14 +31,21 @@ namespace BussinessLayer
         }
 
 
-        public  void EndStudyBlock()
+        public void EndStudyBlock()
         {
+            if(ID <1)
+                throw new InvalidOperationException("Cannot end a study block that has not been saved.");
+
               DataLayer.StudyBlocks.UpdateStudyBlockEndTime(ID, DateTime.Now);
         }
 
      
         public static async Task<DataTable> GetAllStudyBlocksAsync(int pageNumber=1,int rowsInPage=15)
         {
+            if (pageNumber < 1 || rowsInPage < 1)
+            {
+                throw new ArgumentException("Invalid page number or rows in page");
+            }
 
             return await DataLayer.StudyBlocks.GetAllStudyBlocksAsync(pageNumber,rowsInPage);
 

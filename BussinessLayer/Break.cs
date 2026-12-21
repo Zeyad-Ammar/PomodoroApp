@@ -31,6 +31,11 @@ namespace BussinessLayer
 
         public static async Task<Break> CreateNewBreakAsync(int ItsSessionID,enBreakType type)
         {
+            if(ItsSessionID < 1)
+            {
+                throw new ArgumentException("Invalid session ID");
+            }
+
             var Break = new Break()
             {
                 StartTime = DateTime.Now,
@@ -44,15 +49,24 @@ namespace BussinessLayer
         }
 
 
-        public async void EndBreak(int BreakTime)
-        {
+        public async Task EndBreakAsync(int BreakTime)
+        {   if(ID < 1)
+            {
+                throw new ArgumentException("Invalid break ID");
+            }
             EndTime = DateTime.Now;
-            DataLayer.Breaks.UpdateBreakEndTimeAsync(ID, EndTime.Value,BreakTime);
+            await DataLayer.Breaks.UpdateBreakEndTimeAsync(ID, EndTime.Value,BreakTime);
         }
 
 
         public static async Task<DataTable> GetBreaksHistoryAsync(int pageNumber=1, int rowsInPage=15)
         {
+            if (pageNumber < 1 || rowsInPage < 1)
+            {
+                throw new ArgumentException("Invalid page number or rows in page");
+            }
+
+
             return await DataLayer.Breaks.GetAllBreaksAsync(pageNumber,rowsInPage);
         }
 

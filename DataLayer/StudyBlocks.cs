@@ -25,7 +25,7 @@ namespace DataLayer
                     try
                     {
                         await sqlConnection.OpenAsync();
-
+                       
                         var ID= await cmd.ExecuteScalarAsync();
                         int.TryParse(ID.ToString(),out newID);
                     }
@@ -101,7 +101,7 @@ namespace DataLayer
 
                         }
 
-
+                        
 
                         transaction.Commit();
 

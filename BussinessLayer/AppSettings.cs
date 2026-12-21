@@ -38,7 +38,7 @@ namespace PomodoroApp
                 _audioDeviceName = Registry.GetValue(_keyPath, "audioDeviceName", null) as string;
 
 
-
+               
 
             }
             catch 
@@ -50,6 +50,10 @@ namespace PomodoroApp
                 _defaultAddingTime =  5;
                 _rewardMinEach =   3;
                 _audioDeviceName = "";
+
+
+
+                
             } 
 
             
@@ -115,9 +119,9 @@ namespace PomodoroApp
             try
             {
                  _audioDeviceName = Registry.GetValue(_keyPath, "audioDeviceName", null) as string;
-
+               
             }
-            catch
+            catch(Exception ex)
             {
                 _audioDeviceName = "";
             }
