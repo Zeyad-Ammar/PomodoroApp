@@ -311,10 +311,15 @@ namespace PomodoroApp
             frmSettings.ShowDialog();
         }
 
-        private void messagesToolStripMenuItem_Click(object sender, EventArgs e)
+        private async void messagesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmMessages frmMessages = new frmMessages();
-            frmMessages.Show();
+            frmMessages.ShowDialog();
+
+            if(string.IsNullOrEmpty(_lastRandomMessage.message))
+            {
+               await LoadRandomMessageAsync();
+            }
 
         }
 
@@ -338,7 +343,7 @@ namespace PomodoroApp
         {
             frmSpeakersConfig frmSpeakersConfig = new frmSpeakersConfig(AppSettings._audioDeviceName);
             frmSpeakersConfig.onSelectedDevice += SetNewSpeakersSettings;
-            frmSpeakersConfig.Show();
+            frmSpeakersConfig.ShowDialog();
         }
 
 
@@ -361,7 +366,7 @@ namespace PomodoroApp
         private void historyToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var frmStatistics = new frmStatistics();
-            frmStatistics.Show();
+            frmStatistics.ShowDialog();
         }
 
         private async Task LoadRandomMessageAsync()

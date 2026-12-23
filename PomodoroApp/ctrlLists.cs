@@ -44,9 +44,7 @@ namespace PomodoroApp
 
                 var pagesNumber = totalRowsInTable / RowsInPage + (totalRowsInTable % RowsInPage != 0 ? 1 : 0);
 
-                _totalPagesNumber = pagesNumber;
-
-                lbTotalPages.Text = $"Of {pagesNumber} Pages";
+                _totalPagesNumber = Math.Max(1, pagesNumber);
 
                 await GetPage(1);
 
@@ -70,7 +68,7 @@ namespace PomodoroApp
 
                 btnNext.Enabled = pageNumber != _totalPagesNumber && _totalPagesNumber != 0;
                 btnPrevious.Enabled = pageNumber != 1;
-                lbPage.Text = $"Page {pageNumber}";
+                lbPage.Text = $"Page {pageNumber} of {_totalPagesNumber} Pages";
             }catch(Exception ex)
             {
                 MessageBox.Show("An error occurred while loading the page: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);

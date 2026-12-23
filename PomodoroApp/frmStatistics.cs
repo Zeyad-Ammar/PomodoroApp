@@ -100,7 +100,7 @@ namespace PomodoroApp
         {
             frmStudyBlocksHistory frmStudyBlocksHistory = new frmStudyBlocksHistory();
 
-            frmStudyBlocksHistory.Show();
+            frmStudyBlocksHistory.ShowDialog();
         }
 
         private  void frmStatistics_ShownAsync(object sender, EventArgs e)
@@ -111,14 +111,14 @@ namespace PomodoroApp
         private void btnSessionsHistory_Click(object sender, EventArgs e)
         {
             frmStudySessionsHistory frmStudySessionsHistory = new frmStudySessionsHistory();
-            frmStudySessionsHistory.Show();
+            frmStudySessionsHistory.ShowDialog();
         }
 
         private  void btnBreaksHistory_Click(object sender, EventArgs e)
         {
             
             var frmBreaksHistory= new frmBreaksHistory();
-            frmBreaksHistory.Show();
+            frmBreaksHistory.ShowDialog();
 
         }
     }

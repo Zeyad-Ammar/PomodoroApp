@@ -34,7 +34,6 @@
             this.btnNext = new System.Windows.Forms.Button();
             this.btnPrevious = new System.Windows.Forms.Button();
             this.lbPage = new System.Windows.Forms.Label();
-            this.lbTotalPages = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvList)).BeginInit();
             this.SuspendLayout();
             // 
@@ -115,27 +114,15 @@
             this.lbPage.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.lbPage.AutoSize = true;
             this.lbPage.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbPage.Location = new System.Drawing.Point(392, 541);
+            this.lbPage.Location = new System.Drawing.Point(397, 541);
             this.lbPage.Name = "lbPage";
-            this.lbPage.Size = new System.Drawing.Size(99, 33);
+            this.lbPage.Size = new System.Drawing.Size(237, 33);
             this.lbPage.TabIndex = 8;
-            this.lbPage.Text = "Page ??";
-            // 
-            // lbTotalPages
-            // 
-            this.lbTotalPages.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            this.lbTotalPages.AutoSize = true;
-            this.lbTotalPages.Font = new System.Drawing.Font("Times New Roman", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbTotalPages.Location = new System.Drawing.Point(496, 541);
-            this.lbTotalPages.Name = "lbTotalPages";
-            this.lbTotalPages.Size = new System.Drawing.Size(146, 33);
-            this.lbTotalPages.TabIndex = 9;
-            this.lbTotalPages.Text = "Of ?? Pages";
+            this.lbPage.Text = "Page ?? Of ?? Pages";
             // 
             // ctrlLists
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
-            this.Controls.Add(this.lbTotalPages);
             this.Controls.Add(this.lbPage);
             this.Controls.Add(this.btnPrevious);
             this.Controls.Add(this.btnNext);
@@ -158,6 +145,5 @@
         private System.Windows.Forms.Button btnNext;
         private System.Windows.Forms.Button btnPrevious;
         private System.Windows.Forms.Label lbPage;
-        private System.Windows.Forms.Label lbTotalPages;
     }
 }
