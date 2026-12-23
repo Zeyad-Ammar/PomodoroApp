@@ -32,21 +32,28 @@ namespace PomodoroApp
 
         public async Task SetCtrlInfo(string ListTitle,Func<int,int,Task<DataTable>> getPageDataMethod,Func<Task<int>> getTotalRowsOfTableMethod,Action onCloseButtonClick,int rowsInPage)
         {
-            LoadPageData= getPageDataMethod;
-            TotalRowsCount= getTotalRowsOfTableMethod;
-            CloseButtonFunction = onCloseButtonClick;
-            RowsInPage = rowsInPage;
-            lbTitle.Text= ListTitle; 
+            try
+            {
+                LoadPageData = getPageDataMethod;
+                TotalRowsCount = getTotalRowsOfTableMethod;
+                CloseButtonFunction = onCloseButtonClick;
+                RowsInPage = rowsInPage;
+                lbTitle.Text = ListTitle;
 
-            var totalRowsInTable = await getTotalRowsOfTableMethod?.Invoke();
+                var totalRowsInTable = await getTotalRowsOfTableMethod?.Invoke();
 
-            var pagesNumber = totalRowsInTable / RowsInPage + (totalRowsInTable%RowsInPage!=0? 1:0);
+                var pagesNumber = totalRowsInTable / RowsInPage + (totalRowsInTable % RowsInPage != 0 ? 1 : 0);
 
-            _totalPagesNumber = pagesNumber;
+                _totalPagesNumber = pagesNumber;
 
-            lbTotalPages.Text = $"Of {pagesNumber} Pages";
+                lbTotalPages.Text = $"Of {pagesNumber} Pages";
 
-            await GetPage(1);
+                await GetPage(1);
+
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while setting the control information: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
 
         }
@@ -57,21 +64,27 @@ namespace PomodoroApp
 
         private async Task GetPage(int pageNumber)
         {
-            dgvList.DataSource=await LoadPageData?.Invoke(pageNumber, RowsInPage);
+            try
+            {
+                dgvList.DataSource = await LoadPageData?.Invoke(pageNumber, RowsInPage);
 
-            btnNext.Enabled = pageNumber != _totalPagesNumber && _totalPagesNumber != 0;
-            btnPrevious.Enabled = pageNumber != 1;
-            lbPage.Text = $"Page {pageNumber}";
+                btnNext.Enabled = pageNumber != _totalPagesNumber && _totalPagesNumber != 0;
+                btnPrevious.Enabled = pageNumber != 1;
+                lbPage.Text = $"Page {pageNumber}";
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while loading the page: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
-        private void btnNext_Click(object sender, EventArgs e)
+        private async void btnNext_Click(object sender, EventArgs e)
         {
-            GetPage(++_pageNumber);
+            await GetPage(++_pageNumber);
         }
 
-        private void btnPrevious_Click(object sender, EventArgs e)
+        private async void btnPrevious_Click(object sender, EventArgs e)
         {
-            GetPage(--_pageNumber);
+            await GetPage(--_pageNumber);
         }
     }
 }

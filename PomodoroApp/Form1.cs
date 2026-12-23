@@ -329,7 +329,7 @@ namespace PomodoroApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show("An error occurred while updating time settings: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("An error occurred while updating speakers settings: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
         }

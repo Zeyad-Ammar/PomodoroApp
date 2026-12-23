@@ -20,7 +20,7 @@ namespace BussinessLayer
         {
             if(string.IsNullOrEmpty(message))
             {
-                throw new ArgumentException("Invalid message");
+                throw new ArgumentException("Invalid message the message cannot be empty");
             }
 
             return await EncouragementMessages.AddMessageAsync(message);

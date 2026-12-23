@@ -66,11 +66,16 @@ namespace PomodoroApp
         }
         private async void UpdateUIAsync(DateTime? fromDate=null,DateTime? toDate=null)
         {
+            try
+            {
+                _statistics = await Statistics.GetStatisticsDashboardDataAsync(fromDate, toDate);
 
-            _statistics = await Statistics.GetStatisticsDashboardDataAsync(fromDate,toDate);
-
-            SetDateTimePickerMinMax();
-            UpdateStatistics();
+                SetDateTimePickerMinMax();
+                UpdateStatistics();
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while Geting The  the Statistics: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
 

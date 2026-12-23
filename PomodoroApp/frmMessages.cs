@@ -78,7 +78,13 @@ namespace PomodoroApp
 
         private async void Fill_DataGridView()
         {
-            messages = await EncouragementMessage.GetAllMessagesAsync();
+            try
+            {
+                messages = await EncouragementMessage.GetAllMessagesAsync();
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while Load the Messages: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
             dgvMessages.DataSource = messages;
 
@@ -151,14 +157,20 @@ namespace PomodoroApp
 
         private async void deleteToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            int messageID = (int)dgvMessages.SelectedRows[0].Cells[0].Value;
-
-            if (MessageBox.Show("Are you sure to delete this message?", "Warning", MessageBoxButtons.YesNo)==DialogResult.Yes)
+            try
             {
-               await EncouragementMessage.DeleteMessageAsync(messageID);
-            }
+                int messageID = (int)dgvMessages.SelectedRows[0].Cells[0].Value;
 
-            Fill_DataGridView();
+                if (MessageBox.Show("Are you sure to delete this message?", "Warning", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                {
+                    await EncouragementMessage.DeleteMessageAsync(messageID);
+                }
+
+                Fill_DataGridView();
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while deleting the message: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

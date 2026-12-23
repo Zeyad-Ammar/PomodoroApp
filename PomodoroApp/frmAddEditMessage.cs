@@ -27,14 +27,29 @@ namespace PomodoroApp
             this.Close();
         }
 
-        private void AddMessage()
+        private async void AddMessage()
         {
-             EncouragementMessage.AddMessageAsync(rtbMessage.Text);
+            try
+            {
+
+                await EncouragementMessage.AddMessageAsync(rtbMessage.Text);
+
+            }catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while adding the message: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
-        private void EditMessage()
+        private async void EditMessage()
         {
-             EncouragementMessage.EditMessageAsync(_message.ID, rtbMessage.Text);
+            try
+            {
+                await EncouragementMessage.EditMessageAsync(_message.ID, rtbMessage.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("An error occurred while editing the message: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
         private void btnOK_Click(object sender, EventArgs e)
         {
@@ -51,21 +66,26 @@ namespace PomodoroApp
 
         private async void frmAddEditMessage_LoadAsync(object sender, EventArgs e)
         {
-            if (_messageID != -1)
+            try
             {
-                this._message = await EncouragementMessage.GetMessageAsync(_messageID);
-            }
+                if (_messageID != -1)
+                {
 
-            if (_message != null)
+                    this._message = await EncouragementMessage.GetMessageAsync(_messageID);
+                    lbTitle.Text = "Edit Encouragement Message";
+                    this.Text = "Edit Message";
+                    rtbMessage.Text = _message.message;
+
+                }
+                else
+                {
+                    this.Text = "Add Message";
+                    lbTitle.Text = "Add Encouragement Message";
+                }
+
+            }catch(Exception ex)
             {
-                lbTitle.Text = "Edit Encouragement Message";
-                this.Text = "Edit Message";
-                rtbMessage.Text = _message.message;
-            }
-            else
-            {
-                this.Text = "Add Message";
-                lbTitle.Text = "Add Encouragement Message";
+                MessageBox.Show("An error occurred while loading the message: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
     }

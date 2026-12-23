@@ -84,7 +84,7 @@ namespace PomodoroApp
 
         }
 
-        private async Task Fill_DataGridView()
+        private async Task Fill_DataGridViewAsync()
         {
 
             await ctrlList.SetCtrlInfo("Study Sessions History", StudySession.GetAllStudySessionsAsync,StudySession.CountTotalStudySessions, this.Close, 14);
@@ -170,11 +170,11 @@ namespace PomodoroApp
             ctrlList.DataGridView.Columns["StartTime"].FillWeight = 150;
             ctrlList.DataGridView.Columns["EndTime"].FillWeight = 150;
         }
-        private  void frmStudySessionsHistory_Shown(object sender, EventArgs e)
+        private async void frmStudySessionsHistory_Shown(object sender, EventArgs e)
         {
             Configure_DataGridView();
           
-            Fill_DataGridView();
+            await Fill_DataGridViewAsync();
         }
 
         
