@@ -347,7 +347,7 @@ namespace PomodoroApp
         }
 
 
-        private async void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
+        private void mainScreen_FormClosing(object sender, FormClosingEventArgs e)
         {
 
             try

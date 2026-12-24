@@ -61,7 +61,7 @@ namespace DataLayer
 
                         var query1 = @"update StudySessions
                                     set EndTime=@EndTime,
-                                    SessionTime=DATEDIFF(MINUTE,StartTime,EndTime)
+                                    SessionTime=DATEDIFF(MINUTE,StartTime,@EndTime)
                                     where ID=(select top(1) ID from StudySessions order by ID desc) and EndTime is null";
 
                         using (SqlCommand cmd2 = new SqlCommand(query1, sqlConnection, transaction))
@@ -75,7 +75,7 @@ namespace DataLayer
 
                         var query2 = @"update Breaks
                                     set EndTime=@EndTime,
-                                    BreakTime=DATEDIFF(MINUTE,StartTime,EndTime)
+                                    BreakTime=DATEDIFF(MINUTE,StartTime,@EndTime)
                                     where ID=(select top(1) ID from Breaks order by ID desc) and EndTime is null";
 
 

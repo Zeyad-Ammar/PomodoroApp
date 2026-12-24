@@ -62,7 +62,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>/6DxJqfJkUfsNlAgXD9/F1BkotB8Rery8TSPWSKlIcQ=</dsig:DigestValue>
+        <dsig:DigestValue>9jiVjSNIMc/meSFgzVxRx/1ETgpLBSM/Z1+EhHgPyqQ=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -163,14 +163,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2500008">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="PomodoroApp.exe" size="2499496">
       <assemblyIdentity name="PomodoroApp" version="1.0.0.0" language="neutral" processorArchitecture="amd64" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>mKflUv9kigbZtHeW9UlYGjwZqOik0moMfaCiQHH+rYA=</dsig:DigestValue>
+        <dsig:DigestValue>7BWRstu3jOkz9rzMttNgle+KKRwEQCiQKcfvzmx2muo=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
