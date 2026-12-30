@@ -88,7 +88,7 @@
             0});
             this.nudSessionLength.Name = "nudSessionLength";
             this.nudSessionLength.Size = new System.Drawing.Size(204, 45);
-            this.nudSessionLength.TabIndex = 2;
+            this.nudSessionLength.TabIndex = 1;
             this.nudSessionLength.Value = new decimal(new int[] {
             1,
             0,
@@ -113,7 +113,7 @@
             0});
             this.nudBreakLength.Name = "nudBreakLength";
             this.nudBreakLength.Size = new System.Drawing.Size(204, 45);
-            this.nudBreakLength.TabIndex = 3;
+            this.nudBreakLength.TabIndex = 2;
             this.nudBreakLength.Value = new decimal(new int[] {
             1,
             0,
@@ -132,7 +132,7 @@
             this.btnOk.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(188, 64);
-            this.btnOk.TabIndex = 4;
+            this.btnOk.TabIndex = 7;
             this.btnOk.Text = "OK";
             this.btnOk.UseVisualStyleBackColor = false;
             this.btnOk.Click += new System.EventHandler(this.btnOk_Click);
@@ -148,7 +148,7 @@
             this.btnCancel.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(188, 64);
-            this.btnCancel.TabIndex = 5;
+            this.btnCancel.TabIndex = 8;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = false;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -170,7 +170,7 @@
             0});
             this.nudLongBreakLength.Name = "nudLongBreakLength";
             this.nudLongBreakLength.Size = new System.Drawing.Size(204, 45);
-            this.nudLongBreakLength.TabIndex = 7;
+            this.nudLongBreakLength.TabIndex = 3;
             this.nudLongBreakLength.Value = new decimal(new int[] {
             1,
             0,
@@ -205,7 +205,7 @@
             0});
             this.nudNumberOfSessionsForLongBreak.Name = "nudNumberOfSessionsForLongBreak";
             this.nudNumberOfSessionsForLongBreak.Size = new System.Drawing.Size(204, 45);
-            this.nudNumberOfSessionsForLongBreak.TabIndex = 9;
+            this.nudNumberOfSessionsForLongBreak.TabIndex = 4;
             this.nudNumberOfSessionsForLongBreak.Value = new decimal(new int[] {
             1,
             0,
@@ -240,7 +240,7 @@
             0});
             this.nudDefaultExtraTime.Name = "nudDefaultExtraTime";
             this.nudDefaultExtraTime.Size = new System.Drawing.Size(204, 45);
-            this.nudDefaultExtraTime.TabIndex = 11;
+            this.nudDefaultExtraTime.TabIndex = 5;
             this.nudDefaultExtraTime.Value = new decimal(new int[] {
             1,
             0,
@@ -275,7 +275,7 @@
             0});
             this.nudRewardMinuteEach.Name = "nudRewardMinuteEach";
             this.nudRewardMinuteEach.Size = new System.Drawing.Size(204, 45);
-            this.nudRewardMinuteEach.TabIndex = 13;
+            this.nudRewardMinuteEach.TabIndex = 6;
             this.nudRewardMinuteEach.Value = new decimal(new int[] {
             1,
             0,
